@@ -1,0 +1,26 @@
+{
+  "id": "./index.html",
+  "name": "Organizatones para Preguntones · por grado",
+  "short_name": "Organizatones",
+  "description": "Organizadores gráficos para la clase de Biblioteca: reconocer, comprender, construir y elegir, de 1.º a 6.º.",
+  "lang": "es-MX",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0E8C91",
+  "icons": [
+    {
+      "src": "icono-grado-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icono-grado-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

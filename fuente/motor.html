@@ -684,7 +684,6 @@ html[data-tema="oscuro"] body .tb.pri:not(#z),html[data-tema="oscuro"] body .chi
 #jgfb{margin:12px 0}
 .juego-caja.fin{text-align:center}
 .jgs{font-size:56px;color:#F9A825;margin:0;letter-spacing:6px}
-#instb{position:fixed;right:14px;bottom:84px;z-index:60;box-shadow:0 4px 14px rgba(0,0,0,.25)}
 /* modo proyector */
 body.proy{font-size:120%}
 body.proy .pane,body.proy #pane{font-size:118%}
@@ -930,7 +929,6 @@ html.vz-franja{padding-bottom:var(--vz-abajo,0px);scroll-padding-bottom:var(--vz
 html.vz-franja .bld{height:calc(100vh - var(--vz-abajo,0px));height:calc(100dvh - var(--vz-abajo,0px))}
 html.vz-franja body.conses .bld{height:calc(100dvh - 46px - var(--vz-abajo,0px))!important}
 html.vz-franja .micf,html.vz-franja body:has(#side.closed) .micf{bottom:12px!important}
-html.vz-franja #instb{bottom:calc(var(--vz-abajo,0px) + 14px)}
 html.vz-franja .modal{padding-bottom:calc(10px + var(--vz-abajo,0px))}
 html.vz-franja .dlg{max-height:calc(92vh - var(--vz-abajo,0px));max-height:calc(92dvh - var(--vz-abajo,0px))}
 @media (max-width:700px){
@@ -955,6 +953,10 @@ html.vz-franja .dlg{max-height:calc(92vh - var(--vz-abajo,0px));max-height:calc(
 }
 /* borrar datos y respaldo automático */
 .pie-datos{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
+.inst-oferta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:10px 0;padding:10px 14px;border:3px solid var(--c,#0E8C91);border-radius:14px;background:#fff}
+.inst-oferta p{flex:1 1 260px;margin:0}
+.inst-pasos li{margin:6px 0}
+html[data-tema="oscuro"] .inst-oferta{background:#16213F;color:#E6EBF7}
 .borrar-lista{display:flex;flex-direction:column;gap:6px;margin:8px 0}
 .borrar-op{align-items:flex-start}
 .borrar-op span{display:flex;flex-direction:column}
@@ -3022,7 +3024,7 @@ function pieAutoria(){
  if(MODO==='grado')return`<div class="bv-pie-autoria"><div class="renglon"><strong>Eduardo Kantún Martínez</strong> · Promotor de Lecturas · Esc. Prim. "Molino de Rosas" (CCT: 09DPR1858N)</div><div class="renglon">Última actualización: ${ACTUALIZADO} · Programación con apoyo de IA (Claude), revisada por el autor</div></div>`;
  if(GEN)return`<div class="bv-pie-autoria"><div class="renglon"><strong>NoteKiebres</strong> · Autor: <strong>Eduardo Kantún Martínez</strong> · Diseño educativo y contenido</div><div class="renglon">Desarrollado con apoyo de Claude (Anthropic, Claude Opus 5.5), bajo la dirección y revisión del autor · Última actualización: ${ACTUALIZADO}</div></div>`;
  return`<div class="bv-pie-autoria"><div class="renglon"><strong>Profr. Eduardo Kantún Martínez</strong> · Autor · Diseño educativo, contenido y decisiones finales</div><div class="renglon">Programación con apoyo de Claude (Anthropic, Claude Opus 5.5), siempre bajo su dirección y revisión · Última actualización: ${ACTUALIZADO}</div></div>`}
-function page(title,inner){document.title=GEN?title.replace('Organizatones para Preguntones','NoteKiebres'):title;S.org=null;$('#app').innerHTML=topbar()+`<div class="wrapw">${avisoEspacio()}${inner}<footer>Basado en la <b>Guía práctica de organizadores gráficos de información</b> y en el kit <b>Libreta del Pensador Visual</b>. Funciona sin internet (el micrófono sí la necesita). Cada organizador se guarda solo en este navegador y queda registrado en «${GEN?'Mi avance':'Evaluador'}»; en «7. Conservo» puedes guardar una copia en archivo.<div class="pie-datos noprint"><button class="tb sm" data-z="autobk">☁ Respaldo automático</button><button class="tb sm red" data-z="borrar">🗑 Borrar datos…</button></div></footer>${pieAutoria()}</div>`;document.querySelectorAll('.mosaic a.mt').forEach(a=>a.classList.toggle('aqui',a.getAttribute('href')===(location.hash==='#docente'?'#evaluador':GEN&&/^#familia-/.test(location.hash)?'#organizadores':location.hash==='#lecturas'?'#clases':location.hash||'#')));setWF();scrollTo(0,0)}
+function page(title,inner){document.title=GEN?title.replace('Organizatones para Preguntones','NoteKiebres'):title;S.org=null;$('#app').innerHTML=topbar()+`<div class="wrapw">${avisoEspacio()}<div class="inst-sitio noprint"></div>${inner}<footer>Basado en la <b>Guía práctica de organizadores gráficos de información</b> y en el kit <b>Libreta del Pensador Visual</b>. Funciona sin internet (el micrófono sí la necesita). Cada organizador se guarda solo en este navegador y queda registrado en «${GEN?'Mi avance':'Evaluador'}»; en «7. Conservo» puedes guardar una copia en archivo.<div class="pie-datos noprint"><button class="tb sm inst-pie" data-z="instalar" hidden>📲 Instalar la app</button><button class="tb sm" data-z="autobk">☁ Respaldo automático</button><button class="tb sm red" data-z="borrar">🗑 Borrar datos…</button></div></footer>${pieAutoria()}</div>`;document.querySelectorAll('.mosaic a.mt').forEach(a=>a.classList.toggle('aqui',a.getAttribute('href')===(location.hash==='#docente'?'#evaluador':GEN&&/^#familia-/.test(location.hash)?'#organizadores':location.hash==='#lecturas'?'#clases':location.hash||'#')));pintaInst();setWF();scrollTo(0,0)}
 function rutaBloque(filtro){return D.familias.map(f=>{const fi=FAMI[f.id],c=COL[FAM[fi].c],R=D.ruta.filter(r=>r.familia===f.id&&(!filtro||filtro(r)));return R.length?`<div style="--c:${c}"><div class="rfam"><span class="pill">${FAM[fi].n.toUpperCase()}</span>${esc(f.nombre)}</div><div class="rgrid">${R.map(r=>`<button class="rq" data-rq="${r.id}"><span class="ri" aria-hidden="true">${r.icono}</span><span>${esc(r.pregunta)}</span></button>`).join('')}</div></div>`:''}).join('')+`<div class="res" id="rres"></div>`}
 /* ---------- ÍCONOS BLANCOS PARA BOTONES ---------- */
 const IC={
@@ -3679,7 +3681,7 @@ function borrarCats(){const K=lsClaves(),tab=K.filter(k=>k.startsWith('ogp:v1:')
   {id:'lec',t:'Lecturas agregadas',n:L.length+' '+pl(L.length,'lectura','lecturas')+(fotos?', '+fotos+' con foto':''),K:ten('oya:lecs'),fotos},
   SCH&&{id:'grp',t:'Grupos registrados y horario de la biblioteca',n:'',K:['oya:grupos','oya:horario','oya:ctx'].filter(k=>K.includes(k))},
   {id:'ses',t:'Sesión que quedó a medias',n:SES?'1 sesión':'',K:ten('oya:ses')},
-  {id:'pref',t:'Preferencias: tamaño de letra, tema, recuadros abiertos, opciones de impresión',n:'',K:K.filter(k=>/^(oya:(letra|grado|docente|popt|proy|pista-tablero|plg)|nk:tema|ogp:name)/.test(k))},
+  {id:'pref',t:'Preferencias: tamaño de letra, tema, recuadros abiertos, opciones de impresión',n:'',K:K.filter(k=>/^(oya:(letra|grado|docente|popt|proy|pista-tablero|plg|inst)|nk:tema|ogp:name)/.test(k))},
   SCH&&{id:'gh',t:'Conexión con GitHub (llave y pendientes de subir)',n:'',K:['oya:gh','oya:dirty','oya:syncat'].filter(k=>K.includes(k))},
   {id:'auto',t:'Configuración del respaldo automático',n:'',K:ten('oya:auto')}
  ].filter(c=>c&&c.K.length)}
@@ -6489,9 +6491,30 @@ function qrDlg(gr,gp){const u=qrURL(gr,gp);dialog(`Código QR · ${gr}.º ${gp}`
 function qrHoja(L){const cel=L.map(([gr,gp])=>`<div class="qr-celda"><b>${gr}.º ${esc(gp)}</b>${qrSVG(qrURL(gr,gp),5)}<small>Cuaderno de la clase · Biblioteca</small></div>`).join('');imprimirHTML([`<div class="qr-hoja"><h1>Cuaderno de la clase · Para las familias</h1><p>Escanee el código de su grupo con la cámara del celular. Ahí verá lo que se trabajó en la biblioteca y podrá imprimir las actividades que falten.</p><div class="qr-rejilla">${cel}</div><p style="font-size:9pt;word-break:break-all">${esc(appURL())}</p></div>`])}
 
 /* ---------- app instalable (NoteKiebres) ---------- */
+/* ---------- Instalar la aplicación (v19) ----------
+   Las tres (por grado, por colores y NoteKiebres) se instalan como app en celulares y computadoras: cada una trae su
+   manifiesto, sus íconos y su copia sin internet (sw.js). Chrome, Edge y Samsung Internet ofrecen instalar desde la página
+   («Instalar»); en iPhone/iPad y en los navegadores que no lo permiten, el mismo botón muestra los pasos.
+   El aviso aparece solo en el inicio, dentro de la página (no flota), y «Ahora no» lo guarda en este navegador. */
 let INSTP=null;
-if(GEN&&(location.protocol==='https:'||location.hostname==='localhost')){try{if(!document.querySelector('link[rel=manifest]')){const l=document.createElement('link');l.rel='manifest';l.href='manifest.webmanifest';document.head.appendChild(l);const a=document.createElement('link');a.rel='apple-touch-icon';a.href='icon-192.png';document.head.appendChild(a);const m=document.createElement('meta');m.name='theme-color';m.content='#1565C0';document.head.appendChild(m)}if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
- addEventListener('beforeinstallprompt',e=>{e.preventDefault();INSTP=e;let b=$('#instb');if(!b){b=document.createElement('button');b.id='instb';b.className='tb pri';b.textContent='⬇ Instalar NoteKiebres';b.dataset.z='instalar';document.body.appendChild(b)}});addEventListener('appinstalled',()=>{const b=$('#instb');if(b)b.remove();toast('NoteKiebres quedó instalada.')})}
+const APPN=window.OYA_APP||(GEN?'NoteKiebres':'Organizatones');
+const enApp=()=>matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: window-controls-overlay)').matches||navigator.standalone===true;
+const esIOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+/* sin el aviso automático del navegador (Safari, Firefox) se ofrecen los pasos; con él, se espera a que el navegador diga que se puede */
+const puedeInstalar=()=>!enApp()&&(!!INSTP||!('onbeforeinstallprompt' in window));
+function pintaInst(){const si=puedeInstalar(),inicio=!location.hash||location.hash==='#';
+ document.querySelectorAll('.inst-pie').forEach(b=>b.hidden=!si);
+ document.querySelectorAll('.inst-sitio').forEach(d=>{d.innerHTML=si&&inicio&&!lsGet('oya:inst-no',0)?`<div class="inst-oferta" role="region" aria-label="Instalar"><p>📲 <b>Instale ${esc(APPN)}</b> en este aparato: se abre desde su pantalla de inicio, como cualquier aplicación, y funciona sin internet.</p><button class="tb pri" data-z="instalar">Instalar</button><button class="tb" data-z="instno">Ahora no</button></div>`:''})}
+function pasosInstalar(){const ua=navigator.userAgent,ff=/firefox|fxios/i.test(ua),and=/android/i.test(ua);
+ if(esIOS())return`<ol class="inst-pasos"><li>Abra esta página en <b>Safari</b>${/crios|fxios|edgios/i.test(ua)?' (o use el mismo botón Compartir de este navegador)':''}.</li><li>Toque el botón <b>Compartir</b>: el cuadro con una flecha hacia arriba (abajo en el iPhone, arriba a la derecha en el iPad).</li><li>Deslice hacia abajo y toque <b>«Agregar a pantalla de inicio»</b>.</li><li>Toque <b>«Agregar»</b>. El ícono de ${esc(APPN)} aparece en su pantalla de inicio.</li></ol>`;
+ if(/safari/i.test(ua)&&!/chrome|chromium|edg/i.test(ua))return`<ol class="inst-pasos"><li>En la barra de menús de Safari, abra <b>Archivo</b>.</li><li>Elija <b>«Agregar al Dock»</b> y confirme con <b>«Agregar»</b>.</li></ol>`;
+ if(ff&&and)return`<ol class="inst-pasos"><li>Toque el menú <b>⋮</b> de Firefox.</li><li>Toque <b>«Instalar»</b> (o «Agregar a la pantalla de inicio») y confirme.</li></ol>`;
+ if(ff)return`<p>Firefox para computadora no instala aplicaciones web. Abra esta misma dirección en <b>Chrome</b> o <b>Edge</b> y toque <b>«📲 Instalar la app»</b>:</p><p><code>${esc(location.href.split('#')[0])}</code></p>`;
+ return`<p>Si ya la instaló, búsquela entre sus aplicaciones. Si no, en Chrome o Edge abra el menú <b>⋮</b> y elija <b>«Instalar ${esc(APPN)}»</b> (en celular: «Agregar a pantalla principal»).</p>`}
+function instalar(){if(INSTP){const p=INSTP;p.prompt();p.userChoice.then(r=>{if(r.outcome==='accepted')INSTP=null;pintaInst()});return}
+ dialogG('Instalar '+APPN,`<p>Así queda ${esc(APPN)} en su pantalla de inicio y abre sin internet:</p>${pasosInstalar()}`)}
+if(location.protocol==='https:'||location.hostname==='localhost'){try{if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+ addEventListener('beforeinstallprompt',e=>{e.preventDefault();INSTP=e;pintaInst()});addEventListener('appinstalled',()=>{INSTP=null;pintaInst();toast(APPN+' quedó instalada.')})}
 
 /* ---------- eventos ---------- */
 
@@ -6649,7 +6672,8 @@ function accion(e){const t=e.target.closest('[data-z]');if(!t||t.disabled)return
  if(z==='qr'){const[gr,gp]=v.split('|');return qrDlg(gr,gp)}if(z==='qrp'){const[gr,gp]=v.split('|');return qrHoja([[gr,gp]])}
  if(z==='qrtodos'){const G=grupos(),L=[];for(let g=1;g<=6;g++)G[g].forEach(gp=>L.push([g,gp]));return qrHoja(L)}
  if(z==='resprint'){const r=$('#resmes');if(r)imprimirHTML([`<div class="resumen-mes-imp"><h1>Resumen mensual</h1>${r.querySelector('.rm8w').innerHTML}</div>`]);return}
- if(z==='instalar'&&INSTP){INSTP.prompt();INSTP.userChoice.finally(()=>{INSTP=null;const b=$('#instb');if(b)b.remove()});return}
+ if(z==='instalar')return instalar();
+ if(z==='instno'){lsSet('oya:inst-no',1);pintaInst();return toast('Listo. Puede instalarla cuando quiera con «📲 Instalar la app», al pie de la página.',3500)}
  if(z==='borrar')return borrarDlg();
 if(z==='autobk')return abDlg();
 if(z==='panel')return panelOculto(!$('#side').classList.contains('closed'));

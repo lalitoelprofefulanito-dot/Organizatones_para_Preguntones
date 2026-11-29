@@ -41,14 +41,22 @@ CABEZA_NOTEKIEBRES = (
     '<meta name="theme-color" content="#1565C0">\n'
 )
 
+def cabeza_org(manifiesto, icono, color):
+    return (f'<link rel="manifest" href="{manifiesto}">\n'
+            f'<link rel="apple-touch-icon" href="{icono}">\n'
+            f'<meta name="theme-color" content="{color}">\n')
+
+
 APPS = [
     dict(nombre='Organizatones (por grado)', salida=REPO / 'index.html', titulo='Organizatones para Preguntones',
-         config=[('OYA_MODO', 'grado'), ('OYA_DENSIDAD', 'normal'), ('OYA_PUBLICO', 'escolar'), ('OYA_MOMIMG', 1), ('OYA_ESCUDO', ESCUDO)]),
+         config=[('OYA_MODO', 'grado'), ('OYA_DENSIDAD', 'normal'), ('OYA_PUBLICO', 'escolar'), ('OYA_MOMIMG', 1), ('OYA_ESCUDO', ESCUDO), ('OYA_APP', 'Organizatones')],
+         cabeza=cabeza_org('manifest-grado.webmanifest', 'icono-grado-192.png', '#0E8C91'), cache='organizatones'),
     dict(nombre='Organizatones (por colores)', salida=REPO / 'por-colores.html', titulo='Organizatones para Preguntones',
-         config=[('OYA_MODO', 'familia'), ('OYA_DENSIDAD', 'compacta'), ('OYA_PUBLICO', 'escolar')]),
+         config=[('OYA_MODO', 'familia'), ('OYA_DENSIDAD', 'compacta'), ('OYA_PUBLICO', 'escolar'), ('OYA_APP', 'Organizatones por colores')],
+         cabeza=cabeza_org('manifest-colores.webmanifest', 'icono-colores-192.png', '#6A1B9A'), cache='organizatones'),
     dict(nombre='NoteKiebres', salida=NK / 'index.html', titulo='NoteKiebres',
-         config=[('OYA_MODO', 'familia'), ('OYA_DENSIDAD', 'normal'), ('OYA_PUBLICO', 'general')],
-         textos=TEXTOS_NOTEKIEBRES, cabeza=CABEZA_NOTEKIEBRES, cache=True),
+         config=[('OYA_MODO', 'familia'), ('OYA_DENSIDAD', 'normal'), ('OYA_PUBLICO', 'general'), ('OYA_APP', 'NoteKiebres')],
+         textos=TEXTOS_NOTEKIEBRES, cabeza=CABEZA_NOTEKIEBRES, cache='notekiebres'),
 ]
 
 AVISO_GENERADO = ('<!DOCTYPE html>\n<!-- ARCHIVO GENERADO por fuente/construir.py desde fuente/motor.html '
@@ -63,6 +71,7 @@ for marca in ('/*@@CONFIG@@*/', '<title>@@TITULO@@</title>'):
     if MOTOR.count(marca) != 1:
         falla(f'el motor debe tener exactamente una marca {marca}')
 
+CACHES = {}  # caché sin internet: un sw.js por carpeta, renovado con la huella de todas sus páginas
 for app in APPS:
     if not app['salida'].parent.exists():
         print(f'(se omite {app["nombre"]}: no existe {app["salida"].parent})')
@@ -80,12 +89,14 @@ for app in APPS:
     app['salida'].write_text(html, encoding='utf-8')
     print(f'{app["nombre"]}: {app["salida"]} ({len(html.encode("utf-8")) // 1024} KB)')
     if app.get('cache'):
-        # la copia sin internet se renueva sola cuando cambia la aplicación
-        sw = app['salida'].parent / 'sw.js'
-        version = hashlib.sha1(html.encode('utf-8')).hexdigest()[:10]
-        texto = sw.read_text(encoding='utf-8')
-        nuevo, n = re.subn(r"const C='notekiebres-[^']*'", f"const C='notekiebres-{version}'", texto)
-        if n != 1:
-            falla('no se encontró el nombre de la caché en sw.js')
-        sw.write_text(nuevo, encoding='utf-8')
-        print(f'  sw.js: caché notekiebres-{version}')
+        CACHES.setdefault((app['salida'].parent / 'sw.js', app['cache']), []).append(html)
+
+for (sw, prefijo), paginas in CACHES.items():
+    # la copia sin internet se renueva sola cuando cambia la aplicación
+    version = hashlib.sha1(''.join(paginas).encode('utf-8')).hexdigest()[:10]
+    texto = sw.read_text(encoding='utf-8')
+    nuevo, n = re.subn(r"const C='" + prefijo + r"-[^']*'", f"const C='{prefijo}-{version}'", texto)
+    if n != 1:
+        falla(f'no se encontró el nombre de la caché {prefijo} en {sw}')
+    sw.write_text(nuevo, encoding='utf-8')
+    print(f'  {sw.parent.name}/sw.js: caché {prefijo}-{version}')

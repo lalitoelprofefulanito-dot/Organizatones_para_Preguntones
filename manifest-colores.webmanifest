@@ -1,0 +1,26 @@
+{
+  "id": "./por-colores.html",
+  "name": "Organizatones para Preguntones · por colores",
+  "short_name": "Por colores",
+  "description": "Los 26 organizadores gráficos agrupados en 5 familias de colores.",
+  "lang": "es-MX",
+  "start_url": "./por-colores.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#6A1B9A",
+  "icons": [
+    {
+      "src": "icono-colores-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icono-colores-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

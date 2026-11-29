@@ -4,6 +4,7 @@ Aplicación de la **Biblioteca Viva** para aprender a pensar con los 26 organiza
 
 - **Página de la biblioteca (por grado):** `index.html`
 - **Versión por colores:** `por-colores.html`
+- **Instalar (desde la v19):** las dos versiones se instalan como aplicación en celulares y computadoras, cada una con su ícono (turquesa por grado, morado por colores), y abren sin internet. En Chrome, Edge o Samsung Internet el inicio ofrece **Instalar**, dentro de la página (con «Ahora no»), y al pie de cada página queda **📲 Instalar la app**; en iPhone/iPad ese mismo botón explica «Compartir → Agregar a pantalla de inicio». Archivos: `manifest-grado.webmanifest`, `manifest-colores.webmanifest`, `icono-*.png` (`fuente/herramientas/iconos.py`) y `sw.js` (su caché la renueva `fuente/construir.py`).
 - **Familias:** en la página, botón **Familias** → elijan grado y grupo, marquen las actividades que falten e imprímanlas. También pueden entrar con el **código QR** de su grupo (`#cuaderno-4A`, por ejemplo).
 
 En clase: horario de la biblioteca con «Ahora toca» (🗓, cada bloque con su duración real: 20, 30 o 60 min), tarjeta «Empezar con…» con el siguiente organizador del grupo, modo proyector (📽, se avanza con las flechas o con un control de presentaciones), lectura al lado del tablero y «Ver en grande», sorteo de número de lista (🎲), lectura en voz alta (🔊), banco de lecturas con buscador (`#lecturas`), planeación imprimible, juego «¿Qué organizador uso?», ruta de avance y sellos por grupo, y resumen mensual en el Evaluador.
