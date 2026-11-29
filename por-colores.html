@@ -922,6 +922,27 @@ html[data-tema="oscuro"] .pl15{background:#26324F;color:#E6EBF7}
  html[data-tema="oscuro"] .mtg15{background:#101A33;color:#E6EBF7}
 }
 html[data-tema="oscuro"] .plg{background:#16213F;border-color:#3A4A72}
+/* v18: la barra «Te escucho» es una franja de lado a lado con el micrófono dentro; la página y el organizador se acortan
+   lo que mide la franja (--vz-abajo), así nada queda tapado. Los avisos se leen dentro de la franja. */
+.vzbar{left:0!important;right:0!important;bottom:0!important;max-width:none!important;border-radius:0!important;border-width:3px 0 0!important;box-shadow:0 -2px 8px rgba(0,0,0,.12)!important;box-sizing:border-box;min-height:78px;padding:6px 80px 6px 14px!important;z-index:75}
+.vzbar .vzt{max-height:2.7em}
+.vzbar .vzt.vzmsg{font-style:normal;font-weight:bold;color:var(--ink)}
+html.vz-franja{padding-bottom:var(--vz-abajo,0px);scroll-padding-bottom:var(--vz-abajo,0px)}
+html.vz-franja .bld{height:calc(100vh - var(--vz-abajo,0px));height:calc(100dvh - var(--vz-abajo,0px))}
+html.vz-franja body.conses .bld{height:calc(100dvh - 46px - var(--vz-abajo,0px))!important}
+html.vz-franja .micf,html.vz-franja body:has(#side.closed) .micf{bottom:12px!important}
+html.vz-franja #instb{bottom:calc(var(--vz-abajo,0px) + 14px)}
+html.vz-franja .modal{padding-bottom:calc(10px + var(--vz-abajo,0px))}
+html.vz-franja .dlg{max-height:calc(92vh - var(--vz-abajo,0px));max-height:calc(92dvh - var(--vz-abajo,0px))}
+@media (max-width:700px){
+ .vzbar{min-height:62px;padding:4px 62px 4px 8px!important;gap:4px 8px}
+ .vzbar small{display:none}
+ .vzbar .vzt{order:9;flex:1 0 100%;min-width:0;font-size:14px}
+ .vzbar .vzt:empty{display:none}
+ .vzbar>span:nth-of-type(2){flex:1}
+ html.vz-franja .micf,html.vz-franja body:has(#side.closed) .micf{bottom:8px!important}
+}
+@media print{html.vz-franja{padding:0!important}}
 @media (max-width:899px){
  .moms{grid-template-columns:repeat(4,minmax(0,1fr)) 46px}
  .moms .momtg{display:block;border:0;background:#fff;font-size:22px;font-weight:bold;color:var(--c)}
@@ -2977,7 +2998,10 @@ function save(){if(!S.org)return;clearTimeout(saveT);svSet('Guardando…');const
 function snap(){S.undo.push(JSON.stringify({P:S.P,C:S.C}));if(S.undo.length>60)S.undo.shift();const u=$('#undo');if(u)u.disabled=false}
 function undo(){const s=S.undo.pop();if(!s)return;const o=JSON.parse(s);S.P=o.P;S.C=o.C;S.sel=S.selC=null;S.cell=null;render();save();$('#undo').disabled=!S.undo.length}
 function mut(fn){snap();if(S.meta&&S.org)S.meta.propio=1;fn();if(S.meta&&S.meta.propio)touch();render();save()}
-const toast=(m,ms=2600,ab)=>{ms=Math.min(ms,2600);const t=$('#toast');t.textContent=m;t.classList.toggle('abajo',!!ab);t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),ms)};
+const toast=(m,ms=2600,ab)=>{ms=Math.min(ms,2600);const t=$('#toast');t.textContent=m;clearTimeout(toast.t);
+ const vb=document.getElementById('vzbar'),vt=vb&&!vb.hidden&&vb.querySelector('.vzt');
+ if(vt){t.classList.remove('show');vt.textContent=m;vt.classList.add('vzmsg');toast.t=setTimeout(()=>{if(!vb.hidden)vzBar()},ms);return} // con el micrófono encendido, el aviso se lee en la franja
+ t.classList.toggle('abajo',!!ab);t.classList.add('show');toast.t=setTimeout(()=>t.classList.remove('show'),ms)};
 
 
 /* ---------- MINIATURAS ---------- */
@@ -3389,7 +3413,8 @@ function numIn(s){const m=nrm(s).match(/\b(\d+)\b/);if(m)return+m[1];for(const w
 function score(q,cands){const Q=toks(q).filter(w=>!NUMS[w]&&!/^\d+$/.test(w));if(!Q.length)return 0;const C=toks(cands);let n=0;for(const w of Q){if(C.includes(w))n+=2;else if(C.some(c=>c.length>3&&w.length>3&&(c.startsWith(w.slice(0,4))||w.startsWith(c.slice(0,4)))))n+=1}return n/Q.length}
 (()=>{const st=document.createElement('style');st.textContent='#vznums{position:fixed;inset:0;pointer-events:none;z-index:9999}#vznums span{position:fixed;background:#FFC107;color:#151515;border:2px solid #151515;border-radius:8px;padding:1px 7px;font:bold 15px/1.2 Arial,sans-serif;box-shadow:0 2px 6px rgba(0,0,0,.35)}@media print{#vznums{display:none}}';document.head.appendChild(st)})();
 function micF(){let f=$('#micf');if(!f){f=document.createElement('button');f.id='micf';f.className='micf gl';f.dataset.mic='1';f.title='Micrófono: órdenes de voz y dictado';f.setAttribute('aria-label','Micrófono: órdenes de voz y dictado');f.innerHTML=ico('mic',32);document.body.appendChild(f)}f.classList.toggle('mic-on',VZ.on);f.setAttribute('aria-pressed',VZ.on?'true':'false')}
-function vzBar(){micF();let b=$('#vzbar');if(!b){b=document.createElement('div');b.id='vzbar';b.className='vzbar';b.setAttribute('role','status');document.body.appendChild(b)}b.hidden=!VZ.on;if(!VZ.on)return;b.innerHTML=VZ.modo==='dictado'?`<span class="vzdot dic"></span><span><b>Dictando en: ${esc(VZ.destN)}</b><br><small>Habla. Di «listo» al terminar o guarda silencio.</small></span><span class="vzt" id="vzt">${esc(VZ.txt)}</span><button class="tb sm" data-vz="listo">Listo</button>`:`<span class="vzdot"></span><span><b>Te escucho</b><br><small>Di una orden. Di «ayuda» para ver ejemplos.</small></span><span class="vzt" id="vzt">${esc(VZ.txt)}</span><button class="tb sm" data-vz="ayuda">Ayuda</button><button class="tb sm red" data-vz="off">Apagar</button>`;document.querySelectorAll('[data-mic]').forEach(x=>x.classList.toggle('mic-on',VZ.on))}
+function medirVz(){const b=$('#vzbar'),h=b&&!b.hidden?Math.ceil(b.getBoundingClientRect().height):0;document.documentElement.style.setProperty('--vz-abajo',h+'px');document.documentElement.classList.toggle('vz-franja',h>0)}
+function vzBar(){micF();let b=$('#vzbar');if(!b){b=document.createElement('div');b.id='vzbar';b.className='vzbar';b.setAttribute('role','status');document.body.appendChild(b);if(window.ResizeObserver)new ResizeObserver(medirVz).observe(b)}b.hidden=!VZ.on;if(!VZ.on){document.querySelectorAll('[data-mic]').forEach(x=>x.classList.remove('mic-on'));return medirVz()}b.innerHTML=VZ.modo==='dictado'?`<span class="vzdot dic"></span><span><b>Dictando en: ${esc(VZ.destN)}</b><br><small>Habla. Di «listo» al terminar o guarda silencio.</small></span><span class="vzt" id="vzt">${esc(VZ.txt)}</span><button class="tb sm" data-vz="listo">Listo</button>`:`<span class="vzdot"></span><span><b>Te escucho</b><br><small>Di una orden. Di «ayuda» para ver ejemplos.</small></span><span class="vzt" id="vzt">${esc(VZ.txt)}</span><button class="tb sm" data-vz="ayuda">Ayuda</button><button class="tb sm red" data-vz="off">Apagar</button>`;document.querySelectorAll('[data-mic]').forEach(x=>x.classList.toggle('mic-on',VZ.on));medirVz()}
 function micToggle(){if(VZ.on)return micOff();if(!SR)return dialogG('El micrófono no funciona en este navegador','<p>Las órdenes de voz usan el reconocimiento de voz del navegador. Abre la aplicación en <b>Google Chrome</b> o <b>Microsoft Edge</b>, con internet, y permite el uso del micrófono cuando el navegador lo pregunte.</p>');
  let r;try{r=new SR()}catch(e){return toast('No se pudo encender el micrófono.')}r.lang='es-MX';r.continuous=true;r.interimResults=true;r.maxAlternatives=1;
  r.onresult=ev=>{if(hablaPagina())return;let fin='',tmp='';for(let i=ev.resultIndex;i<ev.results.length;i++){const t=ev.results[i][0].transcript;if(ev.results[i].isFinal)fin+=t;else tmp+=t}fin=depurarFinal(fin.trim());const e=$('#vzt');if(e)e.textContent=(VZ.modo==='dictado'?VZ.txt+' ':'')+(fin||tmp);if(fin)oir(fin);else if(VZ.modo==='dictado'&&tmp){clearTimeout(VZ.tm);VZ.tm=setTimeout(finDictado,DICT_MS)}};

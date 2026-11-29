@@ -1,4 +1,4 @@
-# Voz Accesible 2.1
+# Voz Accesible 2.2
 
 Con este motor puedes manejar cualquier página web con la voz, en español y hablando de forma natural. Viene de las aplicaciones **Organizatones para Preguntones** y **NoteKiebres** (Profr. Eduardo Kantún Martínez, con colaboración de IA).
 
@@ -10,10 +10,10 @@ Prueba en vivo: https://lalitoelprofefulanito-dot.github.io/Organizatones_para_P
 
 | Archivo | Para qué sirve |
 |---|---|
-| `voz-accesible.js` | El motor (v2.1). Es lo único que necesitas copiar a tu aplicación; también se puede pegar dentro de la página. |
+| `voz-accesible.js` | El motor (v2.2). Es lo único que necesitas copiar a tu aplicación; también se puede pegar dentro de la página. |
 | `ejemplo.html` | Página para probar dictado con puntuación, listas, botones repetidos, casillas y confirmación segura. |
 | `acciones.schema.json` | Esquema JSON de las acciones que una IA puede enviar a `VozAccesible.ejecutar()`. |
-| `pruebas/` | Pruebas automáticas (Playwright + Chrome): `audita.py` (13 fallas que tenía la 2.0) y `regresion.py` (24 funciones). |
+| `pruebas/` | Pruebas automáticas (Playwright + Chrome): `audita.py` (13 fallas que tenía la 2.0), `regresion.py` (24 funciones) y `visual.py` (la franja no tapa la página en 4 lugares × 2 tamaños × celular y computadora). |
 | `LEEME.md` | Esta guía. |
 
 ## Integrarlo en 2 pasos
@@ -42,6 +42,17 @@ También puedes encender y apagar el micrófono con **Alt+M**.
 | Leer en voz alta | «lee la pantalla», «lee esto», «calla» |
 | Control | «ayuda», «otra vez», «apaga el micrófono» |
 
+## Qué cambió en la 2.2 (29/11/2026)
+
+La barra «Te escucho» ya no flota encima de la página. Con el micrófono encendido es una **franja de lado a lado** (abajo, o arriba si el micrófono está arriba) y el micrófono queda dentro de ella. La página se recorre exactamente lo que mide la franja, así ningún texto ni botón queda tapado. Los avisos («Toqué: Guardar») se leen dentro de la franja en lugar de flotar. Con el micrófono apagado solo flota el ícono.
+
+Si tu aplicación tiene **alto fijo** (por ejemplo `height:100%` con pestañas abajo), usa `reservar: false` y acorta tu contenedor con las variables CSS que publica el motor:
+
+```css
+html.va-franja .app { height: calc(100% - var(--va-arriba,0px) - var(--va-abajo,0px)); margin-top: var(--va-arriba,0px); }
+.mi-boton-flotante { bottom: calc(1rem + var(--va-abajo,0px)); }
+```
+
 ## Qué cambió de la 2.0 a la 2.1 (auditoría del 28/11/2026)
 
 | Falla en 2.0 | Arreglo en 2.1 |
@@ -69,6 +80,7 @@ VozAccesible.iniciar({
   tamano: 'normal',             // 'grande' para pantallas dañadas o motricidad fina
   color: '#12A3A8', colorActivo: '#C62828',
   inicio: null,                 // por omisión, la carpeta de la aplicación
+  reservar: true,               // la página se recorre la altura de la franja; false si tu app usa --va-arriba / --va-abajo
   umbral: 0.5,
   excluir: '[data-voz-ignorar]',
   zona: () => document.querySelector('main'),
