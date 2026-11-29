@@ -993,6 +993,25 @@ html[data-tema="oscuro"] .inst-oferta{background:#16213F;color:#E6EBF7}
  .mosaic .mt{flex:0 0 calc((100% - 5px * (var(--nc,6) - 1)) / var(--nc,6))}
  .frow>.fcard:last-child:nth-child(odd){grid-column:1/-1}
 }
+@media screen and (max-width:600px){
+ /* encabezado de cada sección: el ícono va a un lado del título, no en un renglón vacío */
+ .ghead{display:grid;grid-template-columns:auto 1fr;column-gap:14px;row-gap:6px;align-items:center;padding:14px 16px}
+ .ghead>div{display:contents}
+ .ghead>div>:not(h1){grid-column:1/-1}
+ .ghead .tn{font-size:40px}
+ .ghead .tn svg{width:46px;height:46px}
+ /* botones de acción: llenan su renglón */
+ :is(.row,.nav2,.sigue-tarjeta)>:is(.tb,a.tb){flex:1 1 auto;align-self:stretch}
+ .form-fila select,.form-fila input{max-width:100%}
+ /* tablas: cada renglón se vuelve una ficha con el nombre de la columna; no hay que deslizar de lado */
+ .scroll>table.tbl-fichas,.scroll>table.tbl-fichas>*,.scroll>table.tbl-fichas tr,.scroll>table.tbl-fichas td{display:block;width:auto}
+ .scroll>table.tbl-fichas thead,.scroll>table.tbl-fichas tr:not(:has(>td)){display:none}
+ .scroll>table.tbl-fichas tr{border:2px solid #CFD8DC;border-radius:12px;margin:0 0 10px;padding:6px 10px;background:#fff}
+ .scroll>table.tbl-fichas :is(td,th){display:block;border:0;padding:3px 0;text-align:left}
+ .scroll>table.tbl-fichas td[data-th]::before{content:attr(data-th) ": ";font-weight:bold;color:#455A64}
+ .scroll>table.tbl-fichas :is(td,th):first-child{font-weight:bold;font-size:1.05em}
+ .scroll>table.tbl-fichas :is(td,th):first-child::before{content:none}
+}
 </style>
 </head>
 <body>
@@ -3054,7 +3073,7 @@ function pieAutoria(){
  if(MODO==='grado')return`<div class="bv-pie-autoria"><div class="renglon"><strong>Eduardo Kantún Martínez</strong> · Promotor de Lecturas · Esc. Prim. "Molino de Rosas" (CCT: 09DPR1858N)</div><div class="renglon">Última actualización: ${ACTUALIZADO} · Programación con apoyo de IA (Claude), revisada por el autor</div></div>`;
  if(GEN)return`<div class="bv-pie-autoria"><div class="renglon"><strong>NoteKiebres</strong> · Autor: <strong>Eduardo Kantún Martínez</strong> · Diseño educativo y contenido</div><div class="renglon">Desarrollado con apoyo de Claude (Anthropic, Claude Opus 5.5), bajo la dirección y revisión del autor · Última actualización: ${ACTUALIZADO}</div></div>`;
  return`<div class="bv-pie-autoria"><div class="renglon"><strong>Profr. Eduardo Kantún Martínez</strong> · Autor · Diseño educativo, contenido y decisiones finales</div><div class="renglon">Programación con apoyo de Claude (Anthropic, Claude Opus 5.5), siempre bajo su dirección y revisión · Última actualización: ${ACTUALIZADO}</div></div>`}
-function page(title,inner){document.title=GEN?title.replace('Organizatones para Preguntones','NoteKiebres'):title;S.org=null;$('#app').innerHTML=topbar()+`<div class="wrapw">${avisoEspacio()}<div class="inst-sitio noprint"></div>${inner}<footer>Basado en la <b>Guía práctica de organizadores gráficos de información</b> y en el kit <b>Libreta del Pensador Visual</b>. Funciona sin internet (el micrófono sí la necesita). Cada organizador se guarda solo en este navegador y queda registrado en «${GEN?'Mi avance':'Evaluador'}»; en «7. Conservo» puedes guardar una copia en archivo.<div class="pie-datos noprint"><button class="tb sm inst-pie" data-z="instalar" hidden>📲 Instalar la app</button><button class="tb sm" data-z="autobk">☁ Respaldo automático</button><button class="tb sm red" data-z="borrar">🗑 Borrar datos…</button></div></footer>${pieAutoria()}</div>`;document.querySelectorAll('.mosaic a.mt').forEach(a=>a.classList.toggle('aqui',a.getAttribute('href')===(location.hash==='#docente'?'#evaluador':GEN&&/^#familia-/.test(location.hash)?'#organizadores':location.hash==='#lecturas'?'#clases':location.hash||'#')));pintaInst();setWF();scrollTo(0,0)}
+function page(title,inner){document.title=GEN?title.replace('Organizatones para Preguntones','NoteKiebres'):title;S.org=null;$('#app').innerHTML=topbar()+`<div class="wrapw">${avisoEspacio()}<div class="inst-sitio noprint"></div>${inner}<footer>Basado en la <b>Guía práctica de organizadores gráficos de información</b> y en el kit <b>Libreta del Pensador Visual</b>. Funciona sin internet (el micrófono sí la necesita). Cada organizador se guarda solo en este navegador y queda registrado en «${GEN?'Mi avance':'Evaluador'}»; en «7. Conservo» puedes guardar una copia en archivo.<div class="pie-datos noprint"><button class="tb sm inst-pie" data-z="instalar" hidden>📲 Instalar la app</button><button class="tb sm" data-z="vzayuda">🎤 Órdenes de voz</button><button class="tb sm" data-z="autobk">☁ Respaldo automático</button><button class="tb sm red" data-z="borrar">🗑 Borrar datos…</button></div></footer>${pieAutoria()}</div>`;document.querySelectorAll('.mosaic a.mt').forEach(a=>a.classList.toggle('aqui',a.getAttribute('href')===(location.hash==='#docente'?'#evaluador':GEN&&/^#familia-/.test(location.hash)?'#organizadores':location.hash==='#lecturas'?'#clases':location.hash||'#')));pintaInst();setWF();scrollTo(0,0)}
 function rutaBloque(filtro){return D.familias.map(f=>{const fi=FAMI[f.id],c=COL[FAM[fi].c],R=D.ruta.filter(r=>r.familia===f.id&&(!filtro||filtro(r)));return R.length?`<div style="--c:${c}"><div class="rfam"><span class="pill">${FAM[fi].n.toUpperCase()}</span>${esc(f.nombre)}</div><div class="rgrid">${R.map(r=>`<button class="rq" data-rq="${r.id}"><span class="ri" aria-hidden="true">${r.icono}</span><span>${esc(r.pregunta)}</span></button>`).join('')}</div></div>`:''}).join('')+`<div class="res" id="rres"></div>`}
 /* ---------- ÍCONOS BLANCOS PARA BOTONES ---------- */
 const IC={
@@ -3431,6 +3450,9 @@ document.addEventListener('input',e=>{const t=e.target;if(t.dataset.evobs){const
 document.addEventListener('change',e=>{const t=e.target;if(t.id==='gsel'){GR=+t.value;lsSet('oya:grado',GR);toast('Grado: '+GR+'.º');return setMom(S.mom,S.et)}if(t.id==='jfile')return openJSON(t);if(!S.org)return;if(t.id==='fontsel'){mut(()=>{S.meta.font=+t.value;S.P.forEach(p=>delete p.fo)});setWF();toast('Letra: '+FONTS[+t.value][0]);return}if(t.dataset.rv!==undefined){S.meta.rv=S.meta.rv||[];S.meta.rv[+t.dataset.rv]=t.checked;save()}if(t.dataset.step!==undefined){S.meta.steps=S.meta.steps||[];S.meta.steps[+t.dataset.step]=t.checked;save()}if(t.dataset.chk!==undefined){S.meta.chk=S.meta.chk||[];S.meta.chk[+t.dataset.chk]=t.checked;save()}});
 function teclasTablero(e){if(!$('#bd')||$('#modal').classList.contains('show')||/INPUT|TEXTAREA/.test(e.target.tagName))return;if((e.ctrlKey||e.metaKey)&&e.key==='z'){e.preventDefault();undo()}else if((e.key==='Delete'||e.key==='Backspace')&&(S.sel||S.selC)){e.preventDefault();selAct(S.sel?'del':'cdel')}else if(e.key==='Escape'){S.sel=S.selC=null;S.link=false;S.from=null;render()}else if(e.key==='Enter'&&S.sel){const p=S.P.find(q=>q.id===S.sel);if(p)openEdit(p,S.cell)}else if(S.sel&&e.key.startsWith('Arrow')){const p=S.P.find(q=>q.id===S.sel),st=e.shiftKey?40:10;if(!p)return;e.preventDefault();mut(()=>{if(e.key==='ArrowLeft')p.x-=st;if(e.key==='ArrowRight')p.x+=st;if(e.key==='ArrowUp')p.y-=st;if(e.key==='ArrowDown')p.y+=st;clampP(p)})}}
 
+/* v21: en celular las tablas anchas se leen como fichas; cada dato lleva el nombre de su columna */
+function tablasFichas(){document.querySelectorAll('.scroll>table:not(.tbl-fichas)').forEach(t=>{const H=[...(t.querySelector('thead tr')||t.querySelector('tr')).children].map(th=>th.textContent.trim());if(!H.length)return;t.querySelectorAll('tr').forEach(tr=>{if(!tr.querySelector('td'))return;[...tr.children].forEach((td,i)=>{if(H[i]&&td.tagName==='TD')td.dataset.th=H[i]})});t.classList.add('tbl-fichas')})}
+new MutationObserver(()=>{clearTimeout(tablasFichas.t);tablasFichas.t=setTimeout(tablasFichas,60)}).observe(document.documentElement,{childList:true,subtree:true});
 /* ---------- MICRÓFONO: ÓRDENES DE VOZ Y DICTADO ---------- */
 const VZ={on:false,rec:null,modo:'orden',dest:null,tm:0,txt:'',finHabla:0,ultFin:'',ultFinAt:0,cand:null,pide:null,reT:0};
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
@@ -3443,7 +3465,7 @@ function score(q,cands){const Q=toks(q).filter(w=>!NUMS[w]&&!/^\d+$/.test(w));if
 (()=>{const st=document.createElement('style');st.textContent='#vznums{position:fixed;inset:0;pointer-events:none;z-index:9999}#vznums span{position:fixed;background:#FFC107;color:#151515;border:2px solid #151515;border-radius:8px;padding:1px 7px;font:bold 15px/1.2 Arial,sans-serif;box-shadow:0 2px 6px rgba(0,0,0,.35)}@media print{#vznums{display:none}}';document.head.appendChild(st)})();
 function micF(){let f=$('#micf');if(!f){f=document.createElement('button');f.id='micf';f.className='micf gl';f.dataset.mic='1';f.title='Micrófono: órdenes de voz y dictado';f.setAttribute('aria-label','Micrófono: órdenes de voz y dictado');f.innerHTML=ico('mic',32);document.body.appendChild(f)}f.classList.toggle('mic-on',VZ.on);f.setAttribute('aria-pressed',VZ.on?'true':'false')}
 function medirVz(){const b=$('#vzbar'),h=b&&!b.hidden?Math.ceil(b.getBoundingClientRect().height):0;document.documentElement.style.setProperty('--vz-abajo',h+'px');document.documentElement.classList.toggle('vz-franja',h>0)}
-function vzBar(){micF();let b=$('#vzbar');if(!b){b=document.createElement('div');b.id='vzbar';b.className='vzbar';b.setAttribute('role','status');document.body.appendChild(b);if(window.ResizeObserver)new ResizeObserver(medirVz).observe(b)}b.hidden=!VZ.on;if(!VZ.on){document.querySelectorAll('[data-mic]').forEach(x=>x.classList.remove('mic-on'));return medirVz()}b.innerHTML=VZ.modo==='dictado'?`<span class="vzdot dic"></span><span><b>Dictando en: ${esc(VZ.destN)}</b><br><small>Habla. Di «listo» al terminar o guarda silencio.</small></span><span class="vzt" id="vzt">${esc(VZ.txt)}</span><button class="tb sm" data-vz="listo">Listo</button>`:`<span class="vzdot"></span><span><b>Te escucho</b><br><small>Di una orden. Di «ayuda» para ver ejemplos.</small></span><span class="vzt" id="vzt">${esc(VZ.txt)}</span><button class="tb sm" data-vz="ayuda">Ayuda</button><button class="tb sm red" data-vz="off">Apagar</button>`;document.querySelectorAll('[data-mic]').forEach(x=>x.classList.toggle('mic-on',VZ.on));medirVz()}
+function vzBar(){micF();let b=$('#vzbar');if(!b){b=document.createElement('div');b.id='vzbar';b.className='vzbar';b.setAttribute('role','status');document.body.appendChild(b);if(window.ResizeObserver)new ResizeObserver(medirVz).observe(b)}b.hidden=!VZ.on;if(!VZ.on){document.querySelectorAll('[data-mic]').forEach(x=>x.classList.remove('mic-on'));return medirVz()}b.innerHTML=VZ.modo==='dictado'?`<span class="vzdot dic"></span><span><b>Dictando en: ${esc(VZ.destN)}</b><br><small>Habla. Di «listo» al terminar o guarda silencio.</small></span><span class="vzt" id="vzt">${esc(VZ.txt)}</span><button class="tb sm" data-vz="listo">Listo</button>`:`<span class="vzdot"></span><span><b>Te escucho</b><br><small>Di una orden, por ejemplo «baja la pantalla». «Qué decir» muestra todas.</small></span><span class="vzt" id="vzt">${esc(VZ.txt)}</span><button class="tb sm" data-vz="ayuda">📋 Qué decir</button><button class="tb sm red" data-vz="off">Apagar</button>`;document.querySelectorAll('[data-mic]').forEach(x=>x.classList.toggle('mic-on',VZ.on));medirVz()}
 function micToggle(){if(VZ.on)return micOff();if(!SR)return dialogG('El micrófono no funciona en este navegador','<p>Las órdenes de voz usan el reconocimiento de voz del navegador. Abre la aplicación en <b>Google Chrome</b> o <b>Microsoft Edge</b>, con internet, y permite el uso del micrófono cuando el navegador lo pregunte.</p>');
  let r;try{r=new SR()}catch(e){return toast('No se pudo encender el micrófono.')}r.lang='es-MX';r.continuous=true;r.interimResults=true;r.maxAlternatives=1;
  r.onresult=ev=>{if(hablaPagina())return;let fin='',tmp='';for(let i=ev.resultIndex;i<ev.results.length;i++){const t=ev.results[i][0].transcript;if(ev.results[i].isFinal)fin+=t;else tmp+=t}fin=depurarFinal(fin.trim());const e=$('#vzt');if(e)e.textContent=(VZ.modo==='dictado'?VZ.txt+' ':'')+(fin||tmp);if(fin)oir(fin);else if(VZ.modo==='dictado'&&tmp){clearTimeout(VZ.tm);VZ.tm=setTimeout(finDictado,DICT_MS)}};
@@ -3482,7 +3504,8 @@ addEventListener('hashchange',quitaNums);
 function micOff(){VZ.on=false;clearTimeout(VZ.tm);quitaNums();if(VZ.modo==='dictado')finDictado();try{VZ.rec&&VZ.rec.stop()}catch(e){}VZ.rec=null;VZ.modo='orden';vzBar()}
 function dialogG(t,b){const m=$('#modal');m.style.setProperty('--c',COL.P);m.innerHTML=`<div class="dlg" role="dialog" aria-modal="true"><h3>${esc(t)}</h3>${b}<div class="acts"><button class="tb pri" data-vz="cerrar">Entendido</button></div></div>`;m.classList.add('show')}
 function vzAyuda(){const g=(t,L)=>`<li><b>${t}:</b> ${L.map(x=>`«${x}»`).join(', ')}.</li>`;dialogG('Órdenes de voz',`<p>Toca 🎤 y habla como le hablarías a una persona. Puedes decir «por favor», encadenar órdenes con «y luego» y usar «lo» o «la» para lo que está seleccionado.</p><ul style="line-height:1.55">
- ${g('Moverte',['abre cuarto grado y luego clases','muéstrame las familias','llévame al inicio','regresa','baja'])}
+ ${g('Bajar y subir la pantalla',['baja la pantalla','bájale tantito','más abajo','sube la pantalla','hasta abajo','hasta arriba'])}
+ ${g('Moverte',['abre cuarto grado y luego clases','muéstrame las familias','llévame al inicio','regresa','regresa a la página anterior'])}
  ${g('Escribir',['escribe en el tema los animales del mar','escribe Los peces en la idea 2','cambia el criterio por ¿qué comen?','escribe en la fila 2 columna 1 manzana'])}
  <li><b>Dictar largo:</b> «escribe en el tema», habla con calma y di «listo» al terminar. Puedes decir «coma», «punto», «dos puntos», «abre pregunta» y «cierra pregunta», «nueva línea», «borra la última palabra» o «punto final».</li>
  ${GEN?g('Listas y lectura',['elige escolar en tipo de letra','lee el panel','calla']):g('Listas y lectura',['elige 4.º A en grupo','elige escolar en tipo de letra','lee el panel','calla'])}
@@ -3531,7 +3554,7 @@ function oirUna(t,s0){const s=s0||nrm(t);
  if(/^(apaga|apagar|detener|deten|para|cierra)( el)? microfono/.test(s)||s==='apagar microfono')return micOff();
  if(/^(calla|callate|silencio|deja de leer|para de leer|ya no leas)$/.test(s)){try{speechSynthesis.cancel()}catch(e){}return}
  if(eligeEnLista(s))return;
- if(/^ayuda|que puedo decir/.test(s))return vzAyuda();
+ if(/^ayuda|que puedo decir|^que (digo|decir|le digo)$|^(ordenes|comandos)( de voz)?$/.test(s))return vzAyuda();
  if($('#modal').classList.contains('show')&&/^(aceptar|acepta|si|cerrar|cancelar|cancela|entendido|listo)$/.test(s)){const b=$('#modal [data-d="ok"]')||$('#modal [data-vz="cerrar"]')||$('#modal [data-d="x"]');if(/^(cerrar|cancelar|cancela)$/.test(s)){const x=$('#modal [data-d="x"]')||$('#modal [data-vz="cerrar"]');if(x)x.click()}else if(b)b.click();return}
  let m;
  if((m=s.match(/^(?:selecciona y )?(?:escribe|escribir|dicta|anota|pon|cambia)(?: el texto)?(?: en| a)?(.*)$/))){const q=m[1].trim();
@@ -3689,7 +3712,26 @@ function natural(c,t){const s=c.s,v=c.v,R=c.R,tx=nlTxt(R),enTablero=S.org&&$('#b
 function oir(t){if(VZ.modo==='dictado')return oirUna(t);
  const partes=String(t).split(/\s+(?:y luego|y después|y despues|luego|después|despues|y también|y tambien|además|ademas|y enseguida|enseguida)\s+/i).filter(x=>x.trim());
  partes.forEach((p,i)=>setTimeout(()=>oirLimpia(p),i*450))}
-function oirLimpia(t,repetida){{const s0=nrm(t).replace(/^(por favor|oye|ahora) /,'').replace(/ por favor$/,'');if(VZ.cand&&eligeNum(s0))return;if(eligeEnLista(s0))return}const c=nlLimpia(t);if(!c.R.length&&!c.v)return oirUna(t);if(!repetida&&!/^(otra vez|de nuevo|repite)/.test(nrm(t)))VZ.ultOrden=t;
+/* v21: moverse por la pantalla como se le pide a una persona («baja la pantalla», «más abajo», «hasta arriba», «regresa a la página anterior»).
+   Solo actúa si la frase no nombra otra cosa: «sube la idea 1» sigue moviendo la pieza. */
+const MV_RELLENO=new Set('la el lo los las de del a al hacia para mas un una poco poquito tantito ligeramente mucho bastante pantalla pagina hoja vista ve ir vete quiero ver muestrame ensename puedes podrias me que por favor oye hasta todo toda en esta este donde estaba la sigue y ahi'.split(' '));
+const MV_ABAJO=/^(baja|bajale|bajala|bajar|bajando|vaya|abajo|desliza|deslizate|desplaza|desplazate|scroll|desciende)$/,MV_ARRIBA=/^(sube|subele|subela|subir|subiendo|arriba|asciende)$/,MV_ATRAS=/^(regresa|regresar|regresate|regresame|atras|vuelve|volver|vuelvete|anterior)$/;
+function vzMover(s){if(VZ.modo==='dictado')return false;const W=s.split(' ').filter(Boolean);if(!W.length||W.length>9)return false;
+ let ab=0,ar=0,at=0;for(const w of W){if(MV_ABAJO.test(w))ab++;else if(MV_ARRIBA.test(w))ar++;else if(MV_ATRAS.test(w))at++;else if(!MV_RELLENO.has(w)&&!/^(final|fondo|principio|inicio|comienzo)$/.test(w))return false}
+ const fin=/\b(hasta abajo|al final|hasta el final|al fondo|hasta el fondo|todo abajo)\b/.test(s)||(/\bfinal\b/.test(s)&&!ar),ini=/\b(hasta arriba|al principio|hasta el principio|al comienzo|todo arriba|inicio de la pagina)\b/.test(s);
+ if(/\binicio\b/.test(s)&&!/\bpagina\b/.test(s))return false; /* «regresa al inicio» abre la portada */
+ const pant=/\b(pantalla|pagina|hoja|vista)\b/.test(s);
+ if(!pant&&!fin&&!ini&&S.org&&$('#bd')&&S.sel&&(ab||ar))return false; /* con una pieza elegida, «sube» mueve la pieza */
+ const modal=$('#modal.show');
+ if(at&&!ab&&!ar&&!fin&&!ini){if(modal){const x=$('#modal [data-d="x"]')||$('#modal [data-vz="cerrar"]');if(x)x.click();return true}if(history.length>1)history.back();else toast('No hay a dónde regresar.');return true}
+ if(!(ab||ar||fin||ini))return false;
+ let z=null;if(modal){z=[...modal.querySelectorAll('*')].find(e=>e.scrollHeight>e.clientHeight+8&&/auto|scroll/.test(getComputedStyle(e).overflowY))||null}
+ if(!z&&S.org){const p=$('#pane');if(p&&p.scrollHeight>p.clientHeight+8&&/auto|scroll/.test(getComputedStyle(p).overflowY))z=p}
+ const el=z||document.scrollingElement,alto=z?z.clientHeight:innerHeight;
+ if(fin||ini){el.scrollTo({top:fin?el.scrollHeight:0,behavior:'smooth'});return true}
+ const f=/\b(un poco|poquito|tantito|ligeramente)\b/.test(s)?0.3:/\b(mucho|bastante)\b/.test(s)?1:0.7;
+ el.scrollBy({top:(ab&&!ar?1:ar&&!ab?-1:(W.indexOf('arriba')>-1?-1:1))*alto*f,behavior:'smooth'});return true}
+function oirLimpia(t,repetida){{const s0=nrm(t).replace(/^(por favor|oye|ahora) /,'').replace(/ por favor$/,'');if(VZ.cand&&eligeNum(s0))return;if(eligeEnLista(s0))return;if(vzMover(s0)){VZ.txt=t;vzBar();return}}const c=nlLimpia(t);if(!c.R.length&&!c.v)return oirUna(t);if(!repetida&&!/^(otra vez|de nuevo|repite)/.test(nrm(t)))VZ.ultOrden=t;
  VZ.txt=t;vzBar();if(natural(c,t))return;
  const verbo={pon:/^(otra|otro|una|un) /.test(nlTxt(c.R))?'agrega':'escribe',sube:'mueve',baja:'mueve'}[c.v]||c.v;
  /* una sola palabra («sí», «cerrar», «anterior») pasa tal cual; si hubo verbo y algo más, pasa ya normalizada */
@@ -6704,7 +6746,7 @@ function accion(e){const t=e.target.closest('[data-z]');if(!t||t.disabled)return
  if(z==='resprint'){const r=$('#resmes');if(r)imprimirHTML([`<div class="resumen-mes-imp"><h1>Resumen mensual</h1>${r.querySelector('.rm8w').innerHTML}</div>`]);return}
  if(z==='instalar')return instalar();
  if(z==='instno'){lsSet('oya:inst-no',1);pintaInst();return toast('Listo. Puede instalarla cuando quiera con «📲 Instalar la app», al pie de la página.',3500)}
- if(z==='borrar')return borrarDlg();
+ if(z==='borrar')return borrarDlg();if(z==='vzayuda')return vzAyuda();
 if(z==='autobk')return abDlg();
 if(z==='panel')return panelOculto(!$('#side').classList.contains('closed'));
  if(z==='tlb15')return tlsSet($('.tools').classList.contains('rec15'));

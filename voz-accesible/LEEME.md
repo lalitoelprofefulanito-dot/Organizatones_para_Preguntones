@@ -1,10 +1,13 @@
-# Voz Accesible 2.2
+# Voz Accesible 2.3
 
 Con este motor puedes manejar cualquier página web con la voz, en español y hablando de forma natural. Viene de las aplicaciones **Organizatones para Preguntones** y **NoteKiebres** (Profr. Eduardo Kantún Martínez, con colaboración de IA).
 
 Es un solo archivo, `voz-accesible.js`, sin dependencias externas. Usa el reconocimiento de voz del navegador (Chrome o Edge, con internet y permiso para el micrófono). **Privacidad:** el navegador manda el audio a su servicio de reconocimiento (en Chrome, a Google) para convertirlo en texto; avisa de esto a quien use tu aplicación y no pidas que dicte datos personales.
 
 Prueba en vivo: https://lalitoelprofefulanito-dot.github.io/Organizatones_para_Preguntones/voz-accesible/ejemplo.html
+
+
+**Novedad 2.3:** moverse por la pantalla con frases naturales antes que cualquier otra orden: «baja la pantalla», «bájale tantito», «más abajo», «desliza hacia arriba», «hasta abajo», «al principio», «regresa a la página anterior», «vuelve atrás». La frase solo se toma como movimiento si no nombra otra cosa («baja el volumen» no desplaza). Si la página no se desplaza, se desplaza el recuadro con más contenido. «qué decir» y «órdenes de voz» abren la lista, que empieza por cómo bajar y subir.
 
 ## Archivos
 
