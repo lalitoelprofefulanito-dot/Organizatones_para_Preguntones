@@ -155,7 +155,7 @@ img.out{max-width:100%;border:2px solid var(--ink);border-radius:8px}
 .selbar .tb{min-height:38px;padding:4px 10px;font-size:15px;border-width:2px}
 .mic-on{background:#C62828!important;border-color:#C62828!important;color:#fff!important;animation:pulso 1.4s infinite}
 @keyframes pulso{50%{box-shadow:0 0 0 6px rgba(198,40,40,.25)}}
-.vzbar{position:fixed;left:8px;bottom:8px;z-index:70;display:flex;align-items:center;gap:10px;background:#fff;border:3px solid #C62828;border-radius:16px;padding:6px 10px;box-shadow:0 6px 0 rgba(0,0,0,.18)}
+.vzbar{position:fixed;display:flex;align-items:center;gap:10px;background:#fff;border:3px solid #C62828}
 @media (max-width:560px){
  .vzbar{flex-wrap:wrap}
 }
@@ -350,11 +350,7 @@ body.z2 .pane,body.z2 .wrapw{zoom:1.3}
 .micf{position:fixed;border-radius:50%!important;display:grid;place-items:center;cursor:pointer;padding:0;--g:#12A3A8}
 .micf.gl::before{border-radius:50%}
 .micf.mic-on{--g:#C62828}
-.vzbar{max-width:min(620px,calc(100vw - 100px))}
 .bld .selbar{right:86px}
-@media (max-width:560px){
- .vzbar{right:90px}
-}
 @media (max-width:899px){
  .mosaic{display:grid;grid-template-columns:repeat(var(--nc,6),minmax(0,1fr));gap:5px;overflow:visible;width:100%;padding-bottom:0}
  .mosaic .mt{min-width:0;min-height:46px;padding:4px 1px;font-size:11px;border-radius:10px}
@@ -920,8 +916,6 @@ html[data-tema="oscuro"] .pl15{background:#26324F;color:#E6EBF7}
  html[data-tema="oscuro"] .mtg15{background:#101A33;color:#E6EBF7}
 }
 html[data-tema="oscuro"] .plg{background:#16213F;border-color:#3A4A72}
-/* v18: la barra «Te escucho» es una franja de lado a lado con el micrófono dentro; la página y el organizador se acortan
-   lo que mide la franja (--vz-abajo), así nada queda tapado. Los avisos se leen dentro de la franja. */
 .vzbar{left:0!important;right:0!important;bottom:0!important;max-width:none!important;border-radius:0!important;border-width:3px 0 0!important;box-shadow:0 -2px 8px rgba(0,0,0,.12)!important;box-sizing:border-box;min-height:78px;padding:6px 80px 6px 14px!important;z-index:75}
 .vzbar .vzt{max-height:2.7em}
 .vzbar .vzt.vzmsg{font-style:normal;font-weight:bold;color:var(--ink)}
@@ -939,7 +933,9 @@ html.vz-franja .dlg{max-height:calc(92vh - var(--vz-abajo,0px));max-height:calc(
  .vzbar>span:nth-of-type(2){flex:1}
  html.vz-franja .micf,html.vz-franja body:has(#side.closed) .micf{bottom:8px!important}
 }
-@media print{html.vz-franja{padding:0!important}}
+@media print{
+ html.vz-franja{padding:0!important}
+}
 @media (max-width:899px){
  .moms{grid-template-columns:repeat(4,minmax(0,1fr)) 46px}
  .moms .momtg{display:block;border:0;background:#fff;font-size:22px;font-weight:bold;color:var(--c)}
@@ -968,6 +964,31 @@ html[data-tema="oscuro"] .inst-oferta{background:#16213F;color:#E6EBF7}
 .ab-pasos{margin-top:10px}
 .ab-pasos summary{cursor:pointer;font-weight:bold}
 .ab-pasos li{margin:4px 0}
+@media screen{
+ :where(.wrapw,#pane,.dlg) :where(p,li,dd,.box,details>div),footer{text-align:justify;hyphens:auto;-webkit-hyphens:auto;text-wrap:pretty}
+ :where(.fcard,.scen,.nkh) :where(p,li){text-align:center;hyphens:manual;-webkit-hyphens:manual}
+ .row,.familia-filtros,.pie-datos,.prefs{justify-content:center}
+ /* párrafos que llevan botones: se centran (justificados, los botones quedarían repartidos a los extremos) */
+ :where(.wrapw,#pane,.dlg) p:has(button,.tb){text-align:center;hyphens:manual;-webkit-hyphens:manual}
+ .familia-filtros>*{flex:1 1 auto}
+ .form-fila{justify-content:center}
+ .form-fila>*{flex:1 1 260px}
+ .form-fila label>:is(select,input){width:100%}
+ .row>.tb{white-space:normal;max-width:100%}
+ .shead{justify-content:center}
+ .clase-hoy{width:100%;justify-content:center}
+ /* en escritorio el tope de 75ch dejaba media pantalla vacía a la derecha */
+ .sec>p{max-width:none}
+ .grupos-grid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+}
+@media screen and (min-width:900px){
+ .mosaic{justify-content:center}
+}
+@media screen and (max-width:899px){
+ .mosaic{display:flex;flex-wrap:wrap!important;overflow-x:visible!important;justify-content:center}
+ .mosaic .mt{flex:0 0 calc((100% - 5px * (var(--nc,6) - 1)) / var(--nc,6))}
+ .frow>.fcard:last-child:nth-child(odd){grid-column:1/-1}
+}
 </style>
 </head>
 <body>
