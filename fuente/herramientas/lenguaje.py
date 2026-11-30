@@ -44,6 +44,12 @@ CASOS=[
  (OP,'#clases',['toca registrar horario','cerrar'],"!document.querySelector('#modal.show')"),
  (OP,'',['¿puedes mostrarme las familias?'],"location.hash==='#cuaderno'"),
  (OP,'',['regresa al inicio'],"location.hash===''||location.hash==='#'"),
+ # v22: piezas a la mano y volver a armar después de vaciar
+ (OP,'#org-09',['abre piezas'],"!document.querySelector('#pzpop').hidden"),
+ (NK,'#org-09',['abre piezas','cierra piezas'],"document.querySelector('#pzpop').hidden"),
+ (OP,'#org-09',['vacía el tablero','listo'],"__P(9).P.length===0&&!document.querySelector('#vacio').hidden"),
+ (OP,'#org-09',['vacía el tablero','listo','plantilla en blanco'],"__P(9).P.length===2&&__P(9).P[1].t.cells[1][0]===''"),
+ (NK,'#org-13',['borra todo el tablero','listo','pon el ejemplo'],"__P(13).P.length>3"),
 ]
 async def main():
   async with async_playwright() as p:
