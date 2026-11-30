@@ -69,7 +69,7 @@ async def main():
         rep('ayuda sin el grupo oculto', 'Moverte:' not in txt)
         rep('ayuda con nota propia', 'Nota propia.' in txt)
         await di('cerrar')
-        rep('versión 2.4', await pg.evaluate('VozAccesible.version') == '2.4')
+        rep('versión 2.4 o posterior', float(await pg.evaluate('VozAccesible.version')) >= 2.4)
         rep('sin errores de JavaScript', not errs, str(errs[:2]))
         await br.close()
     print(f'\n{sum(R)} de {len(R)} correctas')

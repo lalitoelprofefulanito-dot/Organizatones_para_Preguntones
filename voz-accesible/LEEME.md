@@ -1,4 +1,4 @@
-# Voz Accesible 2.4
+# Voz Accesible 2.5
 
 Con este motor puedes manejar cualquier página web con la voz, en español y hablando de forma natural. Es el **motor común** de seis aplicaciones del Profr. Eduardo Kantún Martínez (con colaboración de IA): **Organizatones para Preguntones**, **NoteKiebres**, **Vozcalizador**, **EVAU**, **Tandas de acomodo** y **El cajero de las operaciones básicas**.
 
@@ -28,6 +28,13 @@ Los repositorios deben estar clonados uno junto a otro (misma carpeta). Dónde q
 
 **Cada aplicación muestra solo sus órdenes.** El motor entiende las órdenes generales en todas, pero la ventana «Órdenes de voz» de cada app lleva su nombre (`nombreApp`), sus grupos propios (`ayudaExtra` y los `ejemplos` de sus comandos) y sus propios ejemplos en los grupos generales (`ayudaBase`); un grupo que no aplica se oculta con `null`. La prueba `pruebas/apps.py` revisa que ninguna ayuda muestre ejemplos de otra app.
 
+**Novedades 2.5 (ideas del Núcleo de Voz Universal, hechas a prueba de errores):**
+- **Negaciones**: «no borres…», «no vayas a…», «no quiero que…», «ni se te ocurra…», «mejor no…» nunca se ejecutan; responde «Entendido: no lo haré».
+- **Preguntas**: «¿cómo puedo…?», «¿se puede…?», «¿qué digo para…?» no ejecutan; buscan en la ayuda de la propia app el ejemplo que sirve («Para eso di: «toca guardar»»).
+- **Riesgo por orden propia**: `{riesgo: 'alto'}` pide «sí, confirmar» aunque la app no lo pida. «no, no confirmo», «mejor no», «no gracias» cancelan; «sí» sin nada pendiente avisa que no hay nada que confirmar.
+- **«háblame»**: lee en voz alta cada aviso (pantallas dañadas, baja visión) y se recuerda; «ya no me hables» lo quita; «¿qué dijiste?» repite el último aviso.
+- **Frases trampa**: `pruebas/trampas.py` dice en las seis apps frases que parecen órdenes (negaciones, preguntas, «sí» suelto, títulos con «para», «no» o «listo») y comprueba que nada cambie.
+
 **Novedades 2.4:** «deshaz», «me equivoqué», «control z» (opción `deshacer`); el dictado termina también con «listo» o «ya terminé» dichos solos y se cancela con «cancela» o «borra eso»; expresiones mexicanas («pícale a …», «aplástale …», «échale …», «ahorita», «porfis»); «espera» o «pausa el micrófono» deja de obedecer hasta «sigue escuchando»; «lee más despacio», «lee más rápido», «lee normal»; «restaurar» pide confirmar; botones repetidos con número dicho con letra hasta «el veinte»; íconos pegados a un nombre («🔍Explorar») ya no lo esconden; órdenes de prioridad alta (`prioridad: 'alta'`) que van antes que «sube» y «baja»; `dictar()` para dictar con puntuación hacia algo que no es un campo de texto.
 
 **Novedad 2.3:** moverse por la pantalla con frases naturales antes que cualquier otra orden: «baja la pantalla», «bájale tantito», «más abajo», «desliza hacia arriba», «hasta abajo», «al principio», «regresa a la página anterior», «vuelve atrás». La frase solo se toma como movimiento si no nombra otra cosa («baja el volumen» no desplaza). Si la página no se desplaza, se desplaza el recuadro con más contenido. «qué decir» y «órdenes de voz» abren la lista, que empieza por cómo bajar y subir.
@@ -36,11 +43,11 @@ Los repositorios deben estar clonados uno junto a otro (misma carpeta). Dónde q
 
 | Archivo | Para qué sirve |
 |---|---|
-| `voz-accesible.js` | El motor (v2.4). Es lo único que necesitas copiar a tu aplicación; también se puede pegar dentro de la página. |
+| `voz-accesible.js` | El motor (v2.5). Es lo único que necesitas copiar a tu aplicación; también se puede pegar dentro de la página. |
 | `sincronizar.py` | Copia el motor a las seis aplicaciones y renueva su caché. |
 | `ejemplo.html` | Página para probar dictado con puntuación, listas, botones repetidos, casillas y confirmación segura. |
 | `acciones.schema.json` | Esquema JSON de las acciones que una IA puede enviar a `VozAccesible.ejecutar()`. |
-| `pruebas/` | Pruebas automáticas (Playwright + Chrome): `audita.py` (13 fallas que tenía la 2.0), `regresion.py` (24 funciones), `novedades24.py` (23 comprobaciones de la 2.4), `apps.py` (las seis aplicaciones: órdenes propias y ayuda sin ejemplos ajenos) y `visual.py` (la franja no tapa la página). |
+| `pruebas/` | Pruebas automáticas (Playwright + Chrome): `audita.py` (13 fallas que tenía la 2.0), `regresion.py` (24 funciones), `novedades24.py` (23 comprobaciones de la 2.4), `novedades25.py` (26 de la 2.5), `trampas.py` (69 frases que no deben hacer nada en las seis apps), `apps.py` (las seis aplicaciones: órdenes propias y ayuda sin ejemplos ajenos) y `visual.py` (la franja no tapa la página). |
 | `LEEME.md` | Esta guía. |
 
 ## Integrarlo en 2 pasos
@@ -68,6 +75,8 @@ También puedes encender y apagar el micrófono con **Alt+M**.
 | Ventanas y confirmaciones | «entendido», «cerrar», «aceptar», «sí, confirmar», «cancelar» |
 | Leer en voz alta | «lee la pantalla», «lee esto», «calla», «lee más despacio», «lee más rápido», «lee normal» |
 | Corregir | «deshaz», «me equivoqué», «control z» (si la app da la opción `deshacer`), «otra vez» |
+| Preguntar o negar | «¿cómo puedo …?», «¿se puede …?», «no lo hagas», «no borres …» |
+| Respuestas en voz | «háblame», «¿qué dijiste?», «ya no me hables» |
 | Control | «ayuda», «espera» / «sigue escuchando», «apaga el micrófono» |
 
 ## Qué cambió en la 2.2 (29/11/2026)
@@ -142,7 +151,7 @@ VozAccesible.iniciar({
 | `oir(texto)` | Procesa un texto como si se hubiera dicho. |
 | `ejecutar(accion)` | Acción estructurada: `{accion:'clic', objetivo:'Editar', indice:2}`, `{accion:'seleccionar', objetivo:'País', texto:'México'}`. |
 | `describirPantalla()` | Controles y campos visibles (contexto para una IA). |
-| `agregarComando({nombre, patron, hacer, ejemplos, prioridad})` | Agrega una orden propia; se revisa antes que las generales. Con `prioridad: 'alta'` se revisa incluso antes que «sube» y «baja». Si `hacer` devuelve `false`, el motor sigue buscando. |
+| `agregarComando({nombre, patron, hacer, ejemplos, prioridad, riesgo})` | Agrega una orden propia; se revisa antes que las generales. Con `prioridad: 'alta'` se revisa incluso antes que «sube» y «baja». Si `hacer` devuelve `false`, el motor sigue buscando. Con `riesgo: 'alto'` pide «sí, confirmar» antes. |
 | `dictar({nombre, alCambiar, alTerminar})` | Dicta con puntuación hacia algo que no es un campo (por ejemplo, una pieza de un tablero). |
 | `dictarCampo(campo, nombre)` | Abre el dictado en un campo de texto. |
 | `esperar()`, `seguir()` | Lo mismo que decir «espera» y «sigue escuchando». |
