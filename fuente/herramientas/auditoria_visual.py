@@ -5,7 +5,7 @@ import asyncio,subprocess,time,sys,os,pathlib
 from playwright.async_api import async_playwright
 RAIZ=sys.argv[1];SOL=open(pathlib.Path(__file__).with_name('solapes.js')).read()
 EXTREMO="""(arriba)=>{const L=[document.scrollingElement,...document.querySelectorAll('*')].filter(e=>{if(e===document.scrollingElement)return true;const o=getComputedStyle(e).overflowY;return(o==='auto'||o==='scroll')&&e.scrollHeight>e.clientHeight+2});L.forEach(e=>e.scrollTop=arriba?0:e.scrollHeight)}"""
-FAKE="window.webkitSpeechRecognition=window.SpeechRecognition=class{start(){window.__rec=this}stop(){}abort(){}};"
+FAKE="try{localStorage.setItem('nk:membresia','{"plan":"anual","simulada":1}')}catch(e){};window.webkitSpeechRecognition=window.SpeechRecognition=class{start(){window.__rec=this}stop(){}abort(){}};"
 SRV=subprocess.Popen([sys.executable,'-m','http.server','8796'],cwd=RAIZ,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL);time.sleep(.8)
 APPS={'Organizatones':'Organizatones_para_Preguntones/index.html','Por colores':'Organizatones_para_Preguntones/por-colores.html','NoteKiebres':'NoteKiebres/index.html'}
 RUTAS=['','#org-05','#organizadores','#retos','#evaluador','#lecturas','#metodo','#clases','#cuaderno']

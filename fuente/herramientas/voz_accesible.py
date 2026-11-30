@@ -5,7 +5,7 @@ from playwright.async_api import async_playwright
 RAIZ=sys.argv[1]
 SRV=subprocess.Popen(['python3','-m','http.server','8773'],cwd=RAIZ,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL);time.sleep(1)
 B='http://localhost:8773/'
-FAKE="""window.webkitSpeechRecognition=window.SpeechRecognition=class{start(){window.__rec=this}stop(){}abort(){}};
+FAKE="""try{localStorage.setItem('nk:membresia','{"plan":"anual","simulada":1}')}catch(e){};window.webkitSpeechRecognition=window.SpeechRecognition=class{start(){window.__rec=this}stop(){}abort(){}};
 window.__decir=(t,fin=true)=>window.__rec.onresult({resultIndex:0,results:[Object.assign([{transcript:t}],{isFinal:fin})]});
 window.__P=n=>{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith('ogp:v1:')&&k.endsWith(':'+n)||k==='ogp:v1:'+n)return JSON.parse(localStorage.getItem(k))}return null};
 window.__mic=()=>document.querySelector('#va-mic').classList.contains('on');window.__dicta=()=>!document.querySelector('#va-barra').hidden&&/Dictando/.test(document.querySelector('#va-barra').textContent);"""

@@ -27,6 +27,8 @@ if '</script' in VOZ.lower():
 if MOTOR.count('/*@@VOZ_ACCESIBLE@@*/') != 1:
     sys.exit('ERROR: el motor debe tener exactamente una marca /*@@VOZ_ACCESIBLE@@*/')
 MOTOR = MOTOR.replace('/*@@VOZ_ACCESIBLE@@*/', VOZ)
+sys.path.insert(0, str(AQUI))
+import notekiebres_adultos as ADULTOS  # NoteKiebres: ejemplos y lecturas para personas jóvenes y adultas
 ESCUDO = (AQUI / 'escudo.txt').read_text(encoding='utf-8').strip()
 
 args = sys.argv[1:]
@@ -42,7 +44,7 @@ TEXTOS_NOTEKIEBRES = [
 ]
 
 CABEZA_NOTEKIEBRES = (
-    '<meta name="description" content="¡Organiza tus ideas sin quebrarte la cabeza! 26 organizadores gráficos para estudiar por tu cuenta.">\n'
+    '<meta name="description" content="¡Organiza tus ideas sin quebrarte la cabeza! 26 organizadores gráficos para docentes, madres y padres de familia, y quien estudia por su cuenta.">\n'
     '<link rel="manifest" href="manifest.webmanifest">\n'
     '<link rel="apple-touch-icon" href="icon-192.png">\n'
     '<meta name="theme-color" content="#1565C0">\n'
@@ -63,7 +65,11 @@ APPS = [
          cabeza=cabeza_org('manifest-colores.webmanifest', 'icono-colores-192.png', '#6A1B9A'), cache='organizatones'),
     dict(nombre='NoteKiebres', salida=NK / 'index.html', titulo='NoteKiebres',
          config=[('OYA_MODO', 'familia'), ('OYA_DENSIDAD', 'normal'), ('OYA_PUBLICO', 'general'), ('OYA_APP', 'NoteKiebres')],
-         textos=TEXTOS_NOTEKIEBRES, cabeza=CABEZA_NOTEKIEBRES, cache='notekiebres'),
+         textos=TEXTOS_NOTEKIEBRES, reemplazos=ADULTOS.REEMPLAZOS, cabeza=CABEZA_NOTEKIEBRES, cache='notekiebres',
+         extra='/* NoteKiebres: lecturas y retos para personas jóvenes y adultas (fuente/notekiebres_adultos.py) */\n'
+               '(function(A){var L=window.OYA_LECTURAS;Object.keys(A.l).forEach(function(k){L[k]=Object.assign({},L[k],A.l[k])});'
+               '(window.OYA.situaciones||[]).forEach(function(s){if(A.s[s.id])Object.assign(s,A.s[s.id])})})('
+               + json.dumps({'l': ADULTOS.LECTURAS, 's': ADULTOS.SITUACIONES}, ensure_ascii=False) + ');'),
 ]
 
 AVISO_GENERADO = ('<!DOCTYPE html>\n<!-- ARCHIVO GENERADO por fuente/construir.py desde fuente/motor.html '
@@ -84,11 +90,17 @@ for app in APPS:
         print(f'(se omite {app["nombre"]}: no existe {app["salida"].parent})')
         continue
     conf = '\n'.join(f'window.{k}={json.dumps(v, ensure_ascii=False) if isinstance(v, str) else v};' for k, v in app['config'])
+    if app.get('extra'):
+        conf += '\n' + app['extra']
     html = MOTOR.replace('/*@@CONFIG@@*/', conf).replace('<title>@@TITULO@@</title>', f'<title>{app["titulo"]}</title>')
     for viejo, nuevo in app.get('textos', []):
         n = html.count(viejo)
         if n != 1:
             falla(f'«{viejo}» aparece {n} veces en el motor (se esperaba 1). Revise el texto en motor.html y en TEXTOS_NOTEKIEBRES.')
+        html = html.replace(viejo, nuevo)
+    for viejo, nuevo in app.get('reemplazos', []):
+        if viejo not in html:
+            falla(f'«{viejo[:70]}» ya no aparece en el motor. Revise fuente/notekiebres_adultos.py.')
         html = html.replace(viejo, nuevo)
     if app.get('cabeza'):
         html = html.replace('<meta name="author"', app['cabeza'] + '<meta name="author"', 1)

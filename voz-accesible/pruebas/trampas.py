@@ -7,7 +7,7 @@ from playwright.async_api import async_playwright
 RAIZ = sys.argv[1]
 SRV = subprocess.Popen(['python3', '-m', 'http.server', '8793'], cwd=RAIZ, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(1)
 B = 'http://localhost:8793/'
-FAKE = """window.webkitSpeechRecognition=window.SpeechRecognition=class{constructor(){this.R=[]}
+FAKE = """try{localStorage.setItem('nk:membresia','{"plan":"anual","simulada":1}')}catch(e){};window.webkitSpeechRecognition=window.SpeechRecognition=class{constructor(){this.R=[]}
  start(){window.__rec=this;this.R=[];setTimeout(()=>this.onstart&&this.onstart(),0)}
  stop(){if(window.__rec===this)window.__rec=null;setTimeout(()=>this.onend&&this.onend(),0)} abort(){this.stop()}};
 window.__decir=t=>{const r=window.__rec;if(!r)return 'sin micrófono';const it=Object.assign([{transcript:t}],{isFinal:true});r.R.push(it);r.onresult({resultIndex:r.R.length-1,results:r.R});return 'ok'};"""

@@ -5,7 +5,7 @@ from playwright.async_api import async_playwright
 RAIZ=sys.argv[1]
 SRV=subprocess.Popen(['python3','-m','http.server','8771'],cwd=RAIZ,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL);time.sleep(1)
 B='http://localhost:8771/'
-FAKE="""window.esCelular=()=>matchMedia("(max-width:899px)").matches;window.webkitSpeechRecognition=window.SpeechRecognition=class{start(){window.__rec=this}stop(){}abort(){}};
+FAKE="""try{localStorage.setItem('nk:membresia','{"plan":"anual","simulada":1}')}catch(e){};window.esCelular=()=>matchMedia("(max-width:899px)").matches;window.webkitSpeechRecognition=window.SpeechRecognition=class{start(){window.__rec=this}stop(){}abort(){}};
 window.__decir=t=>window.__rec.onresult({resultIndex:0,results:[Object.assign([{transcript:t}],{isFinal:true})]});"""
 CASOS=[ # (app, ruta inicial, frase, qué comprobar)
  ('op','', 'selecciona cuarto grado', "location.hash=='#grado-4'"),
