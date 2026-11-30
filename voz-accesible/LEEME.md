@@ -1,4 +1,4 @@
-# Voz Accesible 2.5
+# Voz Accesible 2.5.1
 
 Con este motor puedes manejar cualquier página web con la voz, en español y hablando de forma natural. Es el **motor común** de seis aplicaciones del Profr. Eduardo Kantún Martínez (con colaboración de IA): **Organizatones para Preguntones**, **NoteKiebres**, **Vozcalizador**, **EVAU**, **Tandas de acomodo** y **El cajero de las operaciones básicas**.
 
@@ -28,6 +28,8 @@ Los repositorios deben estar clonados uno junto a otro (misma carpeta). Dónde q
 
 **Cada aplicación muestra solo sus órdenes.** El motor entiende las órdenes generales en todas, pero la ventana «Órdenes de voz» de cada app lleva su nombre (`nombreApp`), sus grupos propios (`ayudaExtra` y los `ejemplos` de sus comandos) y sus propios ejemplos en los grupos generales (`ayudaBase`); un grupo que no aplica se oculta con `null`. La prueba `pruebas/apps.py` revisa que ninguna ayuda muestre ejemplos de otra app.
 
+**Novedad 2.5.1:** aviso claro de que **el micrófono necesita internet** (el navegador envía la voz a su servicio de reconocimiento; en Chrome, Google): la primera vez que se enciende en cada aparato, al principio de la ayuda y cuando no hay conexión, en cuyo caso el micrófono no se enciende y lo explica.
+
 **Novedades 2.5 (ideas del Núcleo de Voz Universal, hechas a prueba de errores):**
 - **Negaciones**: «no borres…», «no vayas a…», «no quiero que…», «ni se te ocurra…», «mejor no…» nunca se ejecutan; responde «Entendido: no lo haré».
 - **Preguntas**: «¿cómo puedo…?», «¿se puede…?», «¿qué digo para…?» no ejecutan; buscan en la ayuda de la propia app el ejemplo que sirve («Para eso di: «toca guardar»»).
@@ -47,7 +49,7 @@ Los repositorios deben estar clonados uno junto a otro (misma carpeta). Dónde q
 | `sincronizar.py` | Copia el motor a las seis aplicaciones y renueva su caché. |
 | `ejemplo.html` | Página para probar dictado con puntuación, listas, botones repetidos, casillas y confirmación segura. |
 | `acciones.schema.json` | Esquema JSON de las acciones que una IA puede enviar a `VozAccesible.ejecutar()`. |
-| `pruebas/` | Pruebas automáticas (Playwright + Chrome): `audita.py` (13 fallas que tenía la 2.0), `regresion.py` (24 funciones), `novedades24.py` (23 comprobaciones de la 2.4), `novedades25.py` (26 de la 2.5), `trampas.py` (69 frases que no deben hacer nada en las seis apps), `apps.py` (las seis aplicaciones: órdenes propias y ayuda sin ejemplos ajenos) y `visual.py` (la franja no tapa la página). |
+| `pruebas/` | Pruebas automáticas (Playwright + Chrome): `audita.py` (13 fallas que tenía la 2.0), `regresion.py` (24 funciones), `novedades24.py` (23 comprobaciones de la 2.4), `novedades25.py` (28 de la 2.5 y 2.5.1), `trampas.py` (69 frases que no deben hacer nada en las seis apps), `apps.py` (las seis aplicaciones: órdenes propias y ayuda sin ejemplos ajenos) y `visual.py` (la franja no tapa la página). |
 | `LEEME.md` | Esta guía. |
 
 ## Integrarlo en 2 pasos
