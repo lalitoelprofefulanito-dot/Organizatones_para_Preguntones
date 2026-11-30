@@ -1,6 +1,6 @@
 """Construye las tres aplicaciones desde un solo motor.
 
-  fuente/motor.html  ->  index.html          (Organizatones para Preguntones, por grado)
+  fuente/motor.html + voz-accesible/voz-accesible.js  ->  index.html          (Organizatones para Preguntones, por grado)
                      ->  por-colores.html    (Organizatones, por colores)
                      ->  ../NoteKiebres/index.html  (NoteKiebres, para estudiar por tu cuenta)
 
@@ -20,6 +20,13 @@ from pathlib import Path
 AQUI = Path(__file__).resolve().parent
 REPO = AQUI.parent
 MOTOR = (AQUI / 'motor.html').read_text(encoding='utf-8')
+# El micrófono es el motor común Voz Accesible (el mismo de Vozcalizador, EVAU, Tandas y El cajero).
+VOZ = (REPO / 'voz-accesible' / 'voz-accesible.js').read_text(encoding='utf-8')
+if '</script' in VOZ.lower():
+    sys.exit('ERROR: voz-accesible.js no debe contener la cadena </script')
+if MOTOR.count('/*@@VOZ_ACCESIBLE@@*/') != 1:
+    sys.exit('ERROR: el motor debe tener exactamente una marca /*@@VOZ_ACCESIBLE@@*/')
+MOTOR = MOTOR.replace('/*@@VOZ_ACCESIBLE@@*/', VOZ)
 ESCUDO = (AQUI / 'escudo.txt').read_text(encoding='utf-8').strip()
 
 args = sys.argv[1:]

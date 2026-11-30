@@ -46,7 +46,7 @@ async def main():
     # ---------- BORRAR: solo fotos de lecturas, por voz
     c,pg=await nueva(br,'2026-11-27T10:00:00-06:00');await pg.add_init_script("window.webkitSpeechRecognition=window.SpeechRecognition=class{start(){window.__rec=this}stop(){}abort(){}};window.__decir=t=>window.__rec.onresult({resultIndex:0,results:[Object.assign([{transcript:t}],{isFinal:true})]});")
     await pg.goto(OP);await pg.evaluate(SEM);await pg.goto(OP);await pg.wait_for_timeout(400)
-    await pg.evaluate("document.querySelector('#micf').click()");await pg.evaluate("__decir('borra mis datos')");await pg.wait_for_timeout(500)
+    await pg.evaluate("document.querySelector('#va-mic').click()");await pg.evaluate("__decir('borra mis datos')");await pg.wait_for_timeout(500)
     ok('«borra mis datos» abre la ventana',await pg.locator('#brsig').count()==1)
     await marca(pg,'.brc[value="lec"]');ok('aparece «solo quitar las fotos»',await pg.evaluate("!document.querySelector('#brsolofotos').closest('label').hidden"))
     await marca(pg,'#brsolofotos');await toca(pg,'#brsig');await pg.fill('#brtxt','BORRAR')

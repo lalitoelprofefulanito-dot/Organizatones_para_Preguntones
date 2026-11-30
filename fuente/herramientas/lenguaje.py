@@ -53,7 +53,7 @@ async def main():
         tot+=1
         c=await br.new_context(viewport={'width':vp[0],'height':vp[1]},is_mobile=vp[0]<500);await c.add_init_script(FAKE);pg=await c.new_page();pg.on('pageerror',lambda e:errs.append(str(e)))
         await pg.goto(B+app+ruta);await pg.wait_for_timeout(600)
-        await pg.evaluate("document.querySelector('#micf').click()")
+        await pg.evaluate("document.querySelector('#va-mic').click()")
         for f in frases:
           await pg.evaluate(f"__decir({json.dumps(f)})");await pg.wait_for_timeout(1300)
         try:r=await pg.evaluate(chk)

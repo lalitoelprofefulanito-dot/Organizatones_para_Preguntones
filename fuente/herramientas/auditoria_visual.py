@@ -18,8 +18,8 @@ async def main():
         await pg.goto('http://localhost:8796/'+url);await pg.wait_for_timeout(500)
         for ruta in RUTAS:
           await pg.evaluate(f"location.hash='{ruta}'");await pg.wait_for_timeout(400)
-          if not await pg.evaluate("document.querySelector('#micf')&&document.querySelector('#micf').classList.contains('mic-on')"):
-            if await pg.evaluate("!!document.querySelector('#micf')"): await pg.evaluate("document.querySelector('#micf').click()");await pg.wait_for_timeout(200)
+          if not await pg.evaluate("document.querySelector('#va-mic')&&document.querySelector('#va-mic').classList.contains('on')"):
+            if await pg.evaluate("!!document.querySelector('#va-mic')"): await pg.evaluate("document.querySelector('#va-mic').click()");await pg.wait_for_timeout(200)
           r=[]
           for extremo,todo in [(True,False),(False,True)]:
             await pg.evaluate(EXTREMO,extremo);await pg.wait_for_timeout(150);r+=await pg.evaluate('('+SOL+')('+('true' if todo else 'false')+')')
