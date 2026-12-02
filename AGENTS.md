@@ -24,7 +24,7 @@ R6. Letra grande y legible, sin colores pastel ni gris claro.
 ## Nunca
 - Cambiar las pruebas de `fuente/herramientas/` o `tests/` sin la marca `[pruebas-aprobadas]`.
 - Publicar nombres de alumnos, fotos de lecturas o la clave del puente de respaldos (`@@CLAVE@@` se queda como marcador).
-- Cambios de más de 400 líneas del motor en un solo paso.
+- Cambios de más de 400 líneas del motor en un solo paso. Excepción: Eduardo puede aprobar un cambio grande (p. ej. una actualización del motor de voz) con la marca `[cambio-grande-aprobado]` en el título al integrarlo; la IA nunca escribe esa marca.
 
 ## Motor de voz
 - Usa el motor común **Voz Accesible 2.5.1** (`voz-accesible/voz-accesible.js`), el mismo de EVAU, Tandas, NoteKiebres y Vozcalizador. Se cambia aquí y se sincroniza con `voz-accesible/sincronizar.py`.
