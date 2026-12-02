@@ -1,10 +1,10 @@
 # TRASPASO · en qué se quedó el trabajo (máximo 40 líneas)
 > Lo actualiza la IA al terminar cada sesión. La siguiente IA lo lee junto con AGENTS.md antes de empezar.
 
-- Fecha y quién trabajó: 01/12/2026 · Claude
-- Qué se pidió: publicar la voz 2.5.1 que estaba pendiente en el PR #3 y oficializar AGENTS.md y tests/casos.md.
-- Qué se cambió: se juntó la rama de la voz 2.5.1 y la membresía de NoteKiebres con la v22 de la rama principal (botón «🧩 Piezas»). En fuente/motor.html quedaron las dos cosas; la ayuda de voz incluye «Volver a armar» y «Bajar y subir la pantalla». Se recompilaron index.html, por-colores.html y NoteKiebres.
-- Decisiones: el motor común 2.5.1 sustituye al motor propio 2.1.
-- Pendiente: Eduardo decide si aprueba el cambio grande y las pruebas nuevas (el guardián lo marca). Probar en el celular «abre piezas» y «vacía el tablero».
-- Qué NO tocar: las páginas generadas (se editan desde fuente/motor.html).
-- Pruebas: voz.py 92/92 · lenguaje.py 76/76 · tablero.py 26/26 · membresia.py 56/56 · novedades24 23/23 · novedades25 28/28 · trampas 58/58 · apps 36/36 (sin El cajero) · ESLint 0 errores.
+- Fecha y quién trabajó: 02/12/2026 · Claude
+- Qué se pidió: corregir dos fallas de voz de NoteKiebres halladas al hacer el inventario completo de funciones de voz: «abre las lecturas» / «mis lecturas» no abrían «Mis lecturas», y «pon el modo oscuro» no cambiaba el tema.
+- Qué se cambió: fuente/motor.html (MENU15 acepta «mis lecturas» y ya no excluye NoteKiebres; tema claro/oscuro movido al inicio de oirLimpia y quitado de oirUna); páginas recompiladas con construir.py.
+- Decisiones: «Mis lecturas» se abre por voz en las dos apps (existe en ambas); el modo claro u oscuro se revisa antes de que «pon…» se convierta en «escribe…», salvo si la frase empieza con escribe, anota, dicta, etc.
+- Pendiente: integrar primero este PR y después el de NoteKiebres (su guardián compara contra su rama principal).
+- Qué NO tocar: las páginas generadas a mano; tests/ y fuente/herramientas/ (no se modificaron).
+- Pruebas: voz 92/92 · lenguaje 76/76 · tablero 26/26 · membresía 56/56 · frases nuevas 24/24 (7 de lecturas en cada app y 10 de tema en NoteKiebres).
