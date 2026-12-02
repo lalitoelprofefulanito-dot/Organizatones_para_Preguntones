@@ -7,4 +7,4 @@
 - Decisiones: el motor común 2.5.1 sustituye al motor propio 2.1.
 - Pendiente: Eduardo decide si aprueba el cambio grande y las pruebas nuevas (el guardián lo marca). Probar en el celular «abre piezas» y «vacía el tablero».
 - Qué NO tocar: las páginas generadas (se editan desde fuente/motor.html).
-- Pruebas: voz.py 92/92 · lenguaje.py 76/76 · tablero.py 26/26 · membresia.py 56/56 · novedades24 23/23 · novedades25 28/28 · ESLint 0 errores.
+- Pruebas: voz.py 92/92 · lenguaje.py 76/76 · tablero.py 26/26 · membresia.py 56/56 · novedades24 23/23 · novedades25 28/28 · trampas 58/58 · apps 36/36 (sin El cajero) · ESLint 0 errores.
