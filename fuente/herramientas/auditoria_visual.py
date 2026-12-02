@@ -5,7 +5,7 @@ import asyncio,subprocess,time,sys,os,pathlib
 from playwright.async_api import async_playwright
 RAIZ=sys.argv[1];SOL=open(pathlib.Path(__file__).with_name('solapes.js')).read()
 EXTREMO="""(arriba)=>{const L=[document.scrollingElement,...document.querySelectorAll('*')].filter(e=>{if(e===document.scrollingElement)return true;const o=getComputedStyle(e).overflowY;return(o==='auto'||o==='scroll')&&e.scrollHeight>e.clientHeight+2});L.forEach(e=>e.scrollTop=arriba?0:e.scrollHeight)}"""
-FAKE="window.webkitSpeechRecognition=window.SpeechRecognition=class{start(){window.__rec=this}stop(){}abort(){}};"
+FAKE="try{localStorage.setItem('nk:membresia','{"plan":"anual","simulada":1}')}catch(e){};window.webkitSpeechRecognition=window.SpeechRecognition=class{start(){window.__rec=this}stop(){}abort(){}};"
 SRV=subprocess.Popen([sys.executable,'-m','http.server','8796'],cwd=RAIZ,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL);time.sleep(.8)
 APPS={'Organizatones':'Organizatones_para_Preguntones/index.html','Por colores':'Organizatones_para_Preguntones/por-colores.html','NoteKiebres':'NoteKiebres/index.html'}
 RUTAS=['','#org-05','#organizadores','#retos','#evaluador','#lecturas','#metodo','#clases','#cuaderno']
@@ -18,8 +18,8 @@ async def main():
         await pg.goto('http://localhost:8796/'+url);await pg.wait_for_timeout(500)
         for ruta in RUTAS:
           await pg.evaluate(f"location.hash='{ruta}'");await pg.wait_for_timeout(400)
-          if not await pg.evaluate("document.querySelector('#micf')&&document.querySelector('#micf').classList.contains('mic-on')"):
-            if await pg.evaluate("!!document.querySelector('#micf')"): await pg.evaluate("document.querySelector('#micf').click()");await pg.wait_for_timeout(200)
+          if not await pg.evaluate("document.querySelector('#va-mic')&&document.querySelector('#va-mic').classList.contains('on')"):
+            if await pg.evaluate("!!document.querySelector('#va-mic')"): await pg.evaluate("document.querySelector('#va-mic').click()");await pg.wait_for_timeout(200)
           r=[]
           for extremo,todo in [(True,False),(False,True)]:
             await pg.evaluate(EXTREMO,extremo);await pg.wait_for_timeout(150);r+=await pg.evaluate('('+SOL+')('+('true' if todo else 'false')+')')

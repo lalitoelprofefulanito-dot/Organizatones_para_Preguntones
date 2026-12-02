@@ -1,0 +1,213 @@
+"""NoteKiebres para personas jóvenes y adultas: docentes, madres y padres de familia, y quien estudia por su cuenta.
+
+Organizatones (por grado y por colores) usa los ejemplos escolares del motor tal cual.
+NoteKiebres usa los mismos 26 organizadores, pero sin referencias a niños, grados, salón ni recreo:
+  - LECTURAS: reemplaza las lecturas de ejemplo con ambiente escolar (los números son los de la guía).
+  - SITUACIONES: reemplaza el texto de los retos con ambiente escolar (por su id).
+  - REEMPLAZOS: cambia textos sueltos de los ejemplos del tablero. Cada texto viejo debe existir en el motor;
+    si alguien lo cambia en motor.html, construir.py avisa para revisar aquí.
+Lo usa fuente/construir.py al armar NoteKiebres. Todo cambio de contenido para adultos se hace aquí.
+"""
+
+LECTURAS = {
+    1: {'titulo': 'El agua en casa',
+        'texto': 'En casa usamos agua todo el día. Por la mañana nos bañamos y nos lavamos los dientes. Al mediodía cocinamos y lavamos los trastes. Por la tarde regamos las plantas, trapeamos el piso y lavamos la ropa.\nEl recibo del agua llegó más caro este bimestre. Revisamos la casa y encontramos una fuga en el baño y una llave del patio que goteaba.\nEl agua es valiosa y cada vez cuesta más trabajo que llegue a las colonias. Cuidarla también cuida el bolsillo.',
+        'consigna': 'Escribe AGUA en el centro. Alrededor, pon todas las ideas que encuentres en la lectura.'},
+    7: {'titulo': 'Noticia local: llega la Feria del Libro de la colonia',
+        'texto': 'El sábado 14 de marzo se realizó la primera Feria del Libro de la colonia en la plaza principal. Participaron tres librerías de la zona, la biblioteca pública y muchas vecinas y vecinos.\nCada librería instaló un puesto con novedades y libros de segunda mano. Hubo lectura en voz alta, una mesa de intercambio y una charla con una escritora del barrio.\nLa feria se organizó para acercar la lectura a las familias y apoyar a los negocios locales. Al final, la biblioteca registró más de cien credenciales nuevas.',
+        'consigna': 'Busca en la noticia: ¿qué pasó?, ¿quiénes participaron?, ¿dónde?, ¿cuándo?, ¿por qué? y ¿cómo?'},
+    8: {'titulo': 'El árbol de la calle',
+        'texto': 'Frente a nuestro edificio hay un árbol grande. Da sombra a la banqueta, refresca las ventanas en verano y en sus ramas anidan aves.\nAlgunas cosas le ayudan: regarlo en temporada de secas, dejar tierra libre alrededor del tronco y pedir a la alcaldía que lo pode con cuidado.\nOtras cosas le hacen daño: cubrir su base con cemento, clavarle anuncios, amarrarle cables, tirar basura junto a él y cortar sus raíces al arreglar la banqueta.',
+        'consigna': 'De un lado escribe LO QUE LE AYUDA y del otro LO QUE LE HACE DAÑO.'},
+    11: {'titulo': 'Los préstamos de la biblioteca pública',
+         'texto': 'La biblioteca pública de la colonia llevó la cuenta de los libros que prestó de tres secciones durante una semana.\nEl lunes prestó 8 novelas, 5 libros de historia y 3 de cocina. El miércoles prestó 6 novelas, 9 de historia y 4 de cocina. El viernes prestó 10 novelas, 7 de historia y 12 de cocina.\nLa encargada quiere saber qué sección se pide más y qué día hay más préstamos, para organizar mejor los horarios.',
+         'consigna': 'En las filas pon las secciones y en las columnas los días. Llena cada casilla con el número de libros.'},
+    12: {'titulo': 'La fruta favorita en la oficina',
+         'texto': 'En la oficina queremos poner un frutero los viernes. Antes de comprar, preguntamos a cada persona cuál es su fruta favorita.\nEl mango ganó con 9 votos. El plátano tuvo 6 votos. La sandía tuvo 5 votos. La manzana tuvo 4 votos. La naranja tuvo 2 votos.\nEn total votaron 26 personas.',
+         'consigna': 'Registra los votos en la tabla y después haz la gráfica. ¿Qué fruta ganó? ¿Cuál tuvo menos votos?'},
+    13: {'titulo': 'Germinar frijoles en casa',
+         'texto': 'Primero pusimos algodón húmedo en un frasco de vidrio.\nDespués colocamos unos frijoles sobre el algodón, pegados a la pared del frasco para poder verlos.\nLuego dejamos el frasco cerca de la ventana, con luz pero sin sol directo.\nA los pocos días los frijoles se abrieron y salió una raíz blanca.\nDespués creció un tallo con dos hojas verdes.\nAl final, pasamos las plantas a una maceta con tierra del huerto.',
+         'consigna': 'Ordena en la cadena lo que pasó: primero, después, luego y al final.'},
+    15: {'titulo': '¿Cómo pido un libro en la biblioteca pública?',
+         'texto': 'Para llevarte un libro de la biblioteca pública a tu casa, primero eliges el libro que te interesa.\nDespués vas al mostrador. La persona encargada pregunta si tienes credencial de la biblioteca. Si no la tienes, primero la tramitas con una identificación y un comprobante de domicilio. Si sí la tienes, revisa si el libro está disponible para préstamo.\nSi el libro es solo de consulta, lo puedes leer en la sala, pero no llevártelo. Si sí se presta, anotan tu nombre y la fecha de entrega.\nAl final, te llevas el libro y lo devuelves en dos semanas.',
+         'consigna': 'Dibuja los pasos con rectángulos y las preguntas con rombos. De cada rombo salen dos caminos: SÍ y NO.'},
+    17: {'titulo': 'El reloj del abuelo',
+         'texto': 'Marta heredó el reloj de pared de su abuelo, un relojero de Puebla. El reloj llevaba años parado y ocupaba un rincón del departamento que ella rentaba en la Ciudad de México.\nUn día decidió venderlo para pagar unas deudas. En la tienda de antigüedades le ofrecieron poco dinero, pero el dueño le dijo algo que no esperaba: «Este reloj lo hizo su abuelo; mire su firma por dentro».\nMarta volvió a casa con el reloj. Esa noche buscó tutoriales, compró una pieza pequeña y pasó dos fines de semana arreglándolo.\nCuando el reloj volvió a sonar, Marta encontró otra forma de salir adelante: ahora repara relojes en su colonia.',
+         'consigna': 'Completa el mapa: personajes, lugar, problema, lo que pasó y el final.'},
+    18: {'titulo': 'La semilla viajera',
+         'texto': 'Una semilla de diente de león vivía en una flor de un jardín de la ciudad. Un día sopló un viento fuerte y la semilla salió volando con su paraguas blanco.\nVoló sobre los techos, pasó junto a la ventana de una oficina y casi cae en un charco de la avenida.\nPor fin aterrizó en una maceta vacía de la biblioteca pública. La bibliotecaria la regó durante varios días.\nPoco a poco brotó una planta y, en primavera, se abrió una flor amarilla. Los lectores la llamaron «la flor viajera».',
+         'consigna': 'Divide la historia en escenas. Dibuja cada escena en una viñeta y escribe una frase corta debajo.'},
+    19: {'titulo': '¿Por qué se secó la planta de la oficina?',
+         'texto': 'En la oficina teníamos una planta junto a la puerta. Durante las vacaciones de diciembre nadie la regó.\nAdemás, las persianas estuvieron cerradas todo ese tiempo y la planta no recibió luz.\nCuando regresamos, la planta estaba seca: sus hojas estaban cafés y se caían.\nAhora la pusimos junto a la ventana y acordamos turnos para regarla.',
+         'consigna': 'Escribe las causas (¿por qué pasó?) y el efecto (¿qué pasó?). Une cada causa con su efecto con una flecha.'},
+    20: {'titulo': 'Basura en la unidad habitacional',
+         'texto': 'Los fines de semana, las áreas comunes de la unidad habitacional quedan llenas de basura. El comité de vecinos investigó por qué ocurre.\nEncontraron que solo hay dos contenedores para seis edificios y que están lejos de las bancas donde se reúne la gente. Además, varios contenedores no tienen tapa y el viento saca la basura.\nTambién observaron que algunas personas dejan sus bolsas en la banqueta por costumbre, y que no hay turnos para revisar las áreas comunes el domingo por la noche.\nPor último, notaron que en la tienda de la esquina casi todo se vende con envoltura de plástico.',
+         'consigna': 'Escribe el problema en la cabeza del pescado. Acomoda las causas en espinas: materiales, hábitos, organización y espacio.'},
+    21: {'titulo': 'El ruido en la biblioteca pública',
+         'texto': 'Por las tardes, en la sala de lectura de la biblioteca pública hay mucho ruido. Quienes van a estudiar no se concentran y algunos se van.\nLa encargada platicó con los usuarios y descubrió que el ruido aumenta cuando dos talleres terminan a la misma hora, cuando algunas personas hablan por teléfono entre los estantes y cuando quien no sabe qué libro escoger pregunta en voz alta.\nSe propusieron varias soluciones: cambiar el horario de un taller, poner una señal de «voz baja» con un espacio para llamadas, y preparar un estante de libros recomendados.',
+         'consigna': 'Escribe el problema, sus causas y las soluciones. Después elige la mejor solución y explica por qué.'},
+    22: {'titulo': 'Nuestro proyecto para la feria vecinal',
+         'texto': 'El comité de vecinos tiene que elegir un proyecto para la feria vecinal, que será en dos semanas.\nTiene tres ideas: un taller de reparación de bicicletas, un huerto en macetas para el patio común, o un punto de reciclaje con premios.\nPara decidir, el comité se hace preguntas: ¿Alcanza el tiempo? Las plantas del huerto tardan unas tres semanas en verse bien. ¿Tenemos los materiales? Para el punto de reciclaje se necesitan contenedores, básculas y premios, y ya los tienen. ¿Es seguro? El taller de bicicletas usa herramientas, pero alguien con experiencia lo cuidaría; sin embargo, otra colonia lo presentó el año pasado.',
+         'consigna': 'Escribe la decisión arriba. Usa preguntas de filtro (tiempo, materiales, seguridad) para llegar a la mejor opción.'},
+    23: {'titulo': 'Propuesta: comedor compartido en la oficina',
+         'texto': 'Algunas personas de la oficina proponen que un día a la semana comamos juntos en la sala de juntas y que cada quien lleve un platillo para compartir.\nQuienes están a favor dicen que nos conoceríamos mejor, ahorraríamos dinero y probaríamos comida nueva.\nQuienes están en contra piensan que no todos tienen tiempo de cocinar, que hay personas con dietas especiales y que alguien tendría que limpiar la sala después.\nTambién hay cosas interesantes que pensar: ¿podría hacerse una vez al mes?, ¿y si cada semana organiza un equipo distinto?',
+         'consigna': 'Ordena las opiniones en tres columnas: Positivo, Negativo e Interesante. Después decide si apoyas la propuesta.'},
+    26: {'titulo': 'El agua en nuestro edificio',
+         'texto': 'El comité del edificio investigó cómo se usa el agua durante una semana.\nContaron 4 llaves que goteaban en las áreas comunes. Con una cubeta midieron que una llave que gotea puede tirar más de 20 litros de agua en un día.\nTambién preguntaron a 120 vecinos: 85 dijeron que cierran la llave mientras se enjabonan las manos y 35 dijeron que la dejan abierta.\nCon estos datos, el comité quiere hacer un cartel para el tablero de avisos que invite a cuidar el agua, con datos, íconos y mensajes cortos.',
+         'consigna': 'Elige el dato más importante para ponerlo grande. Agrega íconos y micro-textos con mensajes cortos. Anota la fuente.'},
+}
+
+SITUACIONES = {
+    's1': {'texto': 'Mañana empezaré a leer un libro sobre el mar. Antes, quiero anotar todo lo que ya sé del tema.'},
+    's4': {'texto': 'Preguntamos a cada persona de la oficina cuál es su fruta favorita y queremos saber cuál ganó.'},
+    's12': {'texto': 'Vamos a grabar un video corto sobre un cuento y queremos planear qué se verá en cada toma.'},
+    's15': {'texto': 'Queremos ubicar en qué año pasó cada hecho de la historia de nuestra colonia.'},
+    's16': {'texto': 'En el parque de la colonia se junta mucha basura. Queremos saber por qué pasa y qué podemos hacer.'},
+    's17': {'texto': 'En la oficina proponen organizar un club de lectura. Antes de decidir, queremos ver lo bueno, lo malo y lo interesante de la idea.'},
+    's21': {'texto': 'Queremos registrar cuántos libros de cada sección prestó la biblioteca pública cada día de la semana.',
+            'validas': {'tablas': 'Serviría si fuera un solo día; aquí hay que cruzar días y secciones.'}},
+    's23': {'texto': 'Pocas personas visitan la biblioteca pública. Queremos encontrar todas las posibles causas y agruparlas por tipo: horario, libros, espacio y difusión.'},
+    's24': {'texto': 'El comité de vecinos debe decidir qué hacer con el dinero de la colecta y quiere ver qué pasaría con cada opción.'},
+    's25': {'texto': 'En una conferencia explicarán cómo funcionan los volcanes y quiero tomar notas para estudiar después.'},
+    's26': {'texto': 'Terminamos de investigar sobre el cuidado del agua y queremos compartirlo con todo el edificio en un cartel.'},
+}
+
+# (texto en el motor, texto en NoteKiebres). Se aplican en este orden, de lo más largo a lo más corto.
+REEMPLAZOS = [
+    # 1 · Telaraña
+    ('casa, escuela y comunidad', 'casa, trabajo y comunidad'),
+    ('casa, escuela, comunidad', 'casa, trabajo, comunidad'),
+    # 2 · Mapa mental
+    ('del vientre de su mamá', 'del vientre de su madre'),
+    ("['mamá','papá','mi hermano']", "['mis padres','mi pareja','mis hermanos']"),
+    # 3 · Mapa mental del ejemplo de la guía
+    ('La biblioteca escolar', 'La biblioteca pública'),
+    # 5 · Árbol de clasificación
+    ('OBJETOS DEL SALÓN', 'OBJETOS DE LA COCINA'),
+    # 6 · Frayer
+    ('leche de su mamá', 'leche de su madre'),
+    ('Respeto (valor del mes)', 'Respeto'),
+    ('Ejemplos y no ejemplos salen de situaciones de la escuela.', 'Ejemplos y no ejemplos salen de la vida diaria: casa, trabajo y comunidad.'),
+    ('pedir prestado un lápiz', 'pedir permiso antes de usar algo ajeno'),
+    ('o cuando el alumnado suele confundir términos parecidos', 'o cuando sueles confundir términos parecidos'),
+    # 7 · 5W+H
+    ('FERIA DEL LIBRO ESCOLAR', 'FERIA DEL LIBRO DE LA COLONIA'),
+    ('Feria del libro en la escuela', 'Feria del libro de la colonia'),
+    ('Alumnos, docentes y familias', 'Vecinas, vecinos y librerías'),
+    ('Alumnos, maestros y familias', 'Vecinos, librerías y la biblioteca'),
+    ('En el patio de la escuela', 'En la plaza principal'),
+    ('Patio de la escuela', 'Plaza principal de la colonia'),
+    ('Los grupos de 4.º, con sus maestros', 'Un grupo de amigos y sus familias'),
+    # 8 · Cuadro en T
+    ('CUIDAMOS EL PATIO', 'CUIDAMOS EL PARQUE'),
+    ("'Cuidamos el patio'", "'Cuidamos el parque'"),
+    # 11 · Doble entrada
+    ('FRUTA FAVORITA DEL GRUPO', 'FRUTA FAVORITA EN LA OFICINA'),
+    ('FRUTAS QUE EL GRUPO PREFIERE', 'FRUTAS QUE PREFIERE LA OFICINA'),
+    ("{t:'Tabla de multiplicar',ex:'Tablas del 5, 6 y 7'", "{t:'Tabla de precios',ex:'Precio por cantidad'"),
+    ("'TABLAS DEL 5, 6 Y 7'", "'PRECIO POR CANTIDAD'"),
+    ("[['×','1','2','3','4'],['5','5','10','15','20'],['6','6','12','18','24'],['7','7','14','','']]",
+     "[['PIEZAS','1','2','3','4'],['Pan $5','5','10','15','20'],['Café $6','6','12','18','24'],['Jugo $7','7','14','','']]"),
+    ("'Comisiones del salón'", "'Tareas de la casa'"),
+    ('COMISIONES DEL SALÓN', 'TAREAS DE LA CASA'),
+    ("['COMISIÓN','LUN'", "['TAREA','LUN'"),
+    ("['Biblioteca','X','','X','','X'],['Plantas','','X','','X',''],['Basura','X','X','X','X','X']",
+     "['Cocinar','X','','X','','X'],['Regar las plantas','','X','','X',''],['Sacar la basura','X','X','X','X','X']"),
+    ('Biblioteca 3, Plantas 2, Basura 5.', 'Cocinar 3, Regar 2, Basura 5.'),
+    ("tema: 'Libros prestados en la semana', columnas: ['Cuentos', 'Informativos', 'Poesía'], filas: [ { nombre: '4.º A'",
+     "tema: 'Libros prestados en la semana', columnas: ['Cuentos', 'Informativos', 'Poesía'], filas: [ { nombre: 'Sucursal Centro'"),
+    ("{ nombre: '4.º B', celdas", "{ nombre: 'Sucursal Norte', celdas"),
+    ('4.º A pidió más cuentos y 4.º B más libros informativos.', 'La sucursal Centro prestó más cuentos y la Norte más libros informativos.'),
+    ('¿Cuántos libros informativos pidió 4.º B?', '¿Cuántos libros informativos prestó la sucursal Norte?'),
+    ('Se busca la fila «4.º B»', 'Se busca la fila «Sucursal Norte»'),
+    # 12 · Tablas y gráficas
+    ('¿QUÉ FRUTA PREFIERE EL GRUPO?', '¿QUÉ FRUTA PREFIERE LA OFICINA?'),
+    ('Fruta favorita (12 alumnos)', 'Fruta favorita (12 personas)'),
+    ('fruta favorita de 12 alumnos', 'fruta favorita de 12 personas'),
+    ('La manzana recibió más votos en este grupo', 'La manzana recibió más votos en la oficina'),
+    ('la manzana recibió más votos en este grupo', 'la manzana recibió más votos en la oficina'),
+    ("titulo: 'Frutas favoritas del grupo', etqDato: 'Niños'", "titulo: 'Frutas favoritas en la oficina', etqDato: 'Personas'"),
+    ('El mango es la fruta favorita del grupo.', 'El mango es la fruta favorita en la oficina.'),
+    ('no representa automáticamente a toda la escuela.', 'no representa automáticamente a toda la empresa.'),
+    ("'¿Cómo llego a la escuela?'", "'¿Cómo llego al trabajo?'"),
+    ('¿CÓMO LLEGAMOS A LA ESCUELA?', '¿CÓMO LLEGAMOS AL TRABAJO?'),
+    ("['TRANSPORTE','ALUMNOS']", "['TRANSPORTE','PERSONAS']"),
+    ('Forma de llegar (21 alumnos)', 'Forma de llegar (21 personas)'),
+    # 14 · Línea del tiempo
+    ("[['2016','Nací'],['2019','Entré al kínder'],['2022','Entré a la primaria'],['2024','Aprendí a andar en bici'],['2026','Llegué a 4.º grado']]",
+     "[['2016','Terminé la prepa'],['2019','Me titulé'],['2022','Empecé mi trabajo actual'],['2024','Me mudé de casa'],['2026','Retomé mis estudios']]"),
+    ("{ texto: 'Se construyó la escuela', fecha: '1998' }", "{ texto: 'Se construyó el centro cultural', fecha: '1998' }"),
+    # 15/16 · Flujo y ciclo
+    ('Sirve para rutinas del salón (semana, comisiones).', 'Sirve para rutinas de la casa o del trabajo (semana, turnos).'),
+    # 17 · Mapa de historia
+    ('El jardín y el patio, en primavera', 'Un jardín y la ciudad, en primavera'),
+    ('jardín y patio', 'jardín y ciudad'),
+    ("{t:'En columna',ex:'El patito feo'", "{t:'En columna',ex:'Los molinos de viento'"),
+    ("B.p('titulo',270,110,'EL PATITO FEO',{w:400});B.p('personaje',270,320,'Un patito diferente, sus hermanos y otros animales',{w:400,h:130});B.p('lugar',270,540,'Una granja y un lago, de la primavera a la primavera',{w:400,h:130});const E=[['inicio','Nace un patito distinto a los demás'],['problema','Los demás se burlan de él'],['acciones','Se va y pasa un invierno difícil'],['final','Descubre que es un cisne']]",
+     "B.p('titulo',270,110,'LOS MOLINOS DE VIENTO',{w:400});B.p('personaje',270,320,'Don Quijote y su escudero Sancho Panza',{w:400,h:130});B.p('lugar',270,540,'El campo de Montiel, en La Mancha (Cervantes, 1605)',{w:400,h:130});const E=[['inicio','Don Quijote ve treinta molinos'],['problema','Cree que son gigantes'],['acciones','Los ataca, aunque Sancho le avisa'],['final','Cae herido y culpa a un encantador']]"),
+    ("{t:'Montaña narrativa',ex:'Caperucita Roja'", "{t:'Montaña narrativa',ex:'La leyenda de los volcanes'"),
+    ("B.p('titulo',270,85,'CAPERUCITA ROJA',{w:440});B.p('personaje',1110,85,'Caperucita, su abuela, el lobo, un leñador',{w:440,h:100});B.p('lugar',1110,235,'Un bosque y la casa de la abuela',{w:440,h:100});const a=B.p('inicio',200,760,'Lleva comida a su abuela',{w:280}),b=B.p('problema',440,520,'El lobo la engaña y llega primero',{w:300}),c=B.p('acciones',700,290,'Clímax: el lobo intenta comérsela',{w:310,h:150}),d=B.p('final',1140,730,'El leñador las salva',{w:300})",
+     "B.p('titulo',270,85,'LA LEYENDA DE LOS VOLCANES',{w:440});B.p('personaje',1110,85,'Iztaccíhuatl, Popocatépetl y el padre de ella',{w:440,h:100});B.p('lugar',1110,235,'El valle de México, hace muchos siglos',{w:440,h:100});const a=B.p('inicio',200,760,'Se enamoran y él parte a la guerra',{w:280}),b=B.p('problema',440,520,'A ella le dicen que él murió',{w:300}),c=B.p('acciones',700,290,'Clímax: ella muere de tristeza y él regresa',{w:310,h:150}),d=B.p('final',1140,730,'Él vela su sueño: se vuelven volcanes',{w:300})"),
+    # 18 · Storyboard
+    ("['Voy a la escuela','escuela'],['Saludo a mi grupo','grupo']", "['Salgo al trabajo','reloj'],['Saludo a mi equipo','grupo']"),
+    # 19 · Causa y efecto
+    ('Hay basura en el patio', 'Hay basura en el parque'),
+    ('hay basura en el patio', 'hay basura en el parque'),
+    ('El patio se ensucia', 'El parque se ensucia'),
+    ('el patio se ensucia', 'el parque se ensucia'),
+    ("'Basura en el patio'", "'Basura en el parque'"),
+    # 20 · Espina de pescado
+    ('huerto escolar', 'huerto comunitario'),
+    ('Más sencillo para grados menores.', 'Más sencillo para empezar.'),
+    ("'Llegamos tarde a la escuela'", "'Llegamos tarde al trabajo'"),
+    ("'Conflictos en el recreo'", "'Conflictos en la junta vecinal'"),
+    ("['empujar al formarse','reglas poco claras','patio pequeño','pocos balones']", "['interrumpir al hablar','reglas poco claras','espacio pequeño','pocas sillas']"),
+    ('Pocos alumnos visitan la biblioteca', 'Pocas personas visitan la biblioteca'),
+    ("'Abre en horas de clase', 'Cierra en el recreo'", "'Abre en horario de oficina', 'Cierra a la hora de la comida'"),
+    # 21 · Problema y solución
+    ('A toda la comunidad escolar', 'A todas las personas del edificio'),
+    ("'Ruido en el salón'", "'Ruido en la oficina'"),
+    ('Hay mucho ruido en el salón al trabajar', 'Hay mucho ruido en la oficina al trabajar'),
+    ("'Biblioteca escolar'", "'Biblioteca pública'"),
+    ('Pocos alumnos piden libros', 'Pocas personas piden libros'),
+    ('Lectura en voz alta en el recreo', 'Lectura en voz alta los sábados'),
+    ('8 alumnos se acercaron', '8 personas se acercaron'),
+    # 22 · Árbol de decisiones
+    ("'¿A qué jugamos?'", "'¿Qué hacemos el domingo?'"),
+    ("B.p('decision',700,75,'¿A QUÉ JUGAMOS EN EL RECREO?'),p1=B.p('pregunta',700,245,'¿Tenemos balón?'),p2=B.p('pregunta',380,470,'¿Somos más de 6?',{w:270}),p3=B.p('pregunta',1020,470,'¿Tenemos cuerda?',{w:270})",
+     "B.p('decision',700,75,'¿QUÉ HACEMOS EL DOMINGO?'),p1=B.p('pregunta',700,245,'¿Hace buen tiempo?'),p2=B.p('pregunta',380,470,'¿Hay dinero para salir?',{w:270}),p3=B.p('pregunta',1020,470,'¿Hay una buena película?',{w:270})"),
+    ("'Futbol',{w:240,hl:true}", "'Comer fuera',{w:240,hl:true}"),
+    ("'Pases en círculo',{w:240}", "'Día de campo',{w:240}"),
+    ("'Saltar la cuerda',{w:240}", "'Cine en casa',{w:240}"),
+    ("'Escondidillas',{w:240}", "'Juegos de mesa',{w:240}"),
+    ("'¿Qué como en el recreo?'", "'¿Qué como a mediodía?'"),
+    ('¿QUÉ COMO EN EL RECREO?', '¿QUÉ COMO A MEDIODÍA?'),
+    ("'¿Traje lunch?'", "'¿Traje comida de casa?'"),
+    ("'Como mi lunch'", "'Como lo que traje'"),
+    ('Compro algo nutritivo en la cooperativa', 'Compro algo nutritivo cerca'),
+    ('dinero de la kermés', 'dinero de la colecta vecinal'),
+    ('Más juegos en el recreo', 'Más actividades en el parque'),
+    # 23 · PMI
+    ('rincón de lectura en el patio', 'rincón de lectura en el parque'),
+    ('preferirían los grupos', 'preferirían los vecinos'),
+    ('Sí lo haremos, con un toldo y turnos por grupo.', 'Sí lo haremos, con un toldo y turnos de voluntarios.'),
+    ('Tener una mascota en el salón', 'Tener una mascota en casa'),
+    ('Cada semana la cuidaría un equipo', 'Cada semana la cuidaría alguien distinto'),
+    ('Cada alumno aporta una idea por columna.', 'Cada persona aporta una idea por columna.'),
+    # 25 · Cornell
+    ('cada palabra que dice el docente', 'cada palabra que dice quien expone'),
+    ('Úsalo especialmente en 4.º, 5.º y 6.º cuando escuchas', 'Úsalo cuando escuchas'),
+    # 26 · Infografía
+    ('CUIDEMOS EL AGUA EN LA ESCUELA', 'CUIDEMOS EL AGUA EN EL EDIFICIO'),
+    ('DATO DEL GRUPO', 'DATO DEL EDIFICIO'),
+    ('registro de observación del grupo', 'registro de observación de los vecinos'),
+    ("['grupo','6','grupos en el club de lectura','Invita a un amigo.']", "['grupo','6','clubes de lectura en la colonia','Invita a alguien.']"),
+    ("'Recreo seguro'", "'Oficina segura'"),
+    ("B.p('cartel',700,450,'RECREO SEGURO',{f:{src:'acuerdos de convivencia del grupo'}})", "B.p('cartel',700,450,'OFICINA SEGURA',{f:{src:'acuerdos de seguridad del equipo'}})"),
+    ("'Usamos el patio por turnos.'", "'Usamos la cocina por turnos.'"),
+    ("'Pedimos ayuda a un adulto.'", "'Avisamos de cualquier riesgo.'"),
+    ("'Cuidamos a los más pequeños.'", "'Conocemos la ruta de evacuación.'"),
+    # en varios
+    ('biblioteca escolar', 'biblioteca pública'),
+    ('periódico mural', 'tablero de avisos'),
+]

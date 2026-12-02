@@ -5,7 +5,7 @@ from playwright.async_api import async_playwright
 RAIZ=sys.argv[1]
 SRV=subprocess.Popen(['python3','-m','http.server','8771'],cwd=RAIZ,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL);time.sleep(1)
 B='http://localhost:8771/'
-FAKE="""window.esCelular=()=>matchMedia("(max-width:899px)").matches;window.webkitSpeechRecognition=window.SpeechRecognition=class{start(){window.__rec=this}stop(){}abort(){}};
+FAKE="""try{localStorage.setItem('nk:membresia','{"plan":"anual","simulada":1}')}catch(e){};window.esCelular=()=>matchMedia("(max-width:899px)").matches;window.webkitSpeechRecognition=window.SpeechRecognition=class{start(){window.__rec=this}stop(){}abort(){}};
 window.__decir=t=>window.__rec.onresult({resultIndex:0,results:[Object.assign([{transcript:t}],{isFinal:true})]});"""
 CASOS=[ # (app, ruta inicial, frase, qué comprobar)
  ('op','', 'selecciona cuarto grado', "location.hash=='#grado-4'"),
@@ -63,7 +63,7 @@ async def main():
       for app,ruta,frase,chk in CASOS:
         c=await br.new_context(viewport={'width':vp[0],'height':vp[1]},is_mobile=vp[0]<500);await c.add_init_script(FAKE);pg=await c.new_page();pg.on('pageerror',lambda e:errs.append(str(e)))
         await pg.goto(B+URL[app]+ruta);await pg.wait_for_timeout(500)
-        await pg.evaluate("document.querySelector('#micf').click()");await pg.wait_for_timeout(100)
+        await pg.evaluate("document.querySelector('#va-mic').click()");await pg.wait_for_timeout(100)
         await pg.evaluate(f"__decir({json.dumps(frase)})");await pg.wait_for_timeout(450)
         r=await pg.evaluate(chk)
         ok+=bool(r)

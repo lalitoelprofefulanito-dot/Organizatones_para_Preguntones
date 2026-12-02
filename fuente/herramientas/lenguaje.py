@@ -5,7 +5,7 @@ from playwright.async_api import async_playwright
 RAIZ=sys.argv[1]
 SRV=subprocess.Popen(['python3','-m','http.server','8772'],cwd=RAIZ,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL);time.sleep(1)
 B='http://localhost:8772/'
-FAKE="""window.webkitSpeechRecognition=window.SpeechRecognition=class{start(){window.__rec=this}stop(){}abort(){}};
+FAKE="""try{localStorage.setItem('nk:membresia','{"plan":"anual","simulada":1}')}catch(e){};window.webkitSpeechRecognition=window.SpeechRecognition=class{start(){window.__rec=this}stop(){}abort(){}};
 window.__decir=t=>window.__rec.onresult({resultIndex:0,results:[Object.assign([{transcript:t}],{isFinal:true})]});
 window.__P=n=>{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith('ogp:v1:')&&k.endsWith(':'+n)||k==='ogp:v1:'+n)return JSON.parse(localStorage.getItem(k))}return null};"""
 NK='NoteKiebres/index.html';OP='Organizatones_para_Preguntones/index.html'
@@ -59,7 +59,7 @@ async def main():
         tot+=1
         c=await br.new_context(viewport={'width':vp[0],'height':vp[1]},is_mobile=vp[0]<500);await c.add_init_script(FAKE);pg=await c.new_page();pg.on('pageerror',lambda e:errs.append(str(e)))
         await pg.goto(B+app+ruta);await pg.wait_for_timeout(600)
-        await pg.evaluate("document.querySelector('#micf').click()")
+        await pg.evaluate("document.querySelector('#va-mic').click()")
         for f in frases:
           await pg.evaluate(f"__decir({json.dumps(f)})");await pg.wait_for_timeout(1300)
         try:r=await pg.evaluate(chk)

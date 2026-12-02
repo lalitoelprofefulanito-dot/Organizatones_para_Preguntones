@@ -1,5 +1,5 @@
 # Organizatones para Preguntones — ficha para cualquier IA
-> BORRADOR preparado por Claude el 01/12/2026. Eduardo debe corregirlo y aprobarlo.
+> Ficha oficial, aprobada por Eduardo el 01/12/2026. Solo Eduardo autoriza cambiar sus reglas.
 
 Propósito: aprender a pensar con los 26 organizadores gráficos (Reconoce, Comprende, Construye, Elige) en la Biblioteca Viva.
 Usuarios: grupos de 1.º a 6.º en clase, el Promotor de Lectura y las familias.
@@ -26,8 +26,8 @@ R6. Letra grande y legible, sin colores pastel ni gris claro.
 - Publicar nombres de alumnos, fotos de lecturas o la clave del puente de respaldos (`@@CLAVE@@` se queda como marcador).
 - Cambios de más de 400 líneas del motor en un solo paso.
 
-## Pendiente de decidir
-- El motor usa su propio motor de voz («Voz Accesible 2.1»), mientras EVAU usa la versión 2.3 y la carpeta `voz-accesible/` de este repo trae la 2.3 sin usarla. Unificar sigue pendiente.
+## Motor de voz
+- Usa el motor común **Voz Accesible 2.5.1** (`voz-accesible/voz-accesible.js`), el mismo de EVAU, Tandas, NoteKiebres y Vozcalizador. Se cambia aquí y se sincroniza con `voz-accesible/sincronizar.py`.
 
 ## Trabajo con varias IA
 Leer esta ficha y `TRASPASO.md` antes de empezar; actualizar `TRASPASO.md` al terminar.
