@@ -895,10 +895,33 @@ html[data-tema="oscuro"] .aviso-espacio{background:#3A1418;color:#FFD9DC}
 .tlb15,.mtg15{display:none}
 .pl15{display:inline-block;margin-left:4px;padding:1px 7px;border-radius:9px;background:#ECEFF1;color:#37474F;font-size:12.5px;font-weight:bold}
 html[data-tema="oscuro"] .pl15{background:#26324F;color:#E6EBF7}
+/* v22: piezas emergentes y tablero vacío */
+.pzpop{position:absolute;top:50px;right:10px;z-index:35;width:min(390px,calc(100% - 20px));max-height:calc(100% - 62px);display:flex;flex-direction:column;background:#fff;color:var(--ink);border:3px solid var(--c);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.pzpop[hidden],.vacio[hidden]{display:none}
+.pzh{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:2px solid #D5DBE7;font-size:18px}
+.pzh b{flex:1;line-height:1.2}
+.pzc{overflow:auto;padding:4px 12px 64px;text-align:left}
+.pzc h4{margin:14px 0 4px;font-size:18px}
+.pzt{margin:6px 0;font-size:16px;line-height:1.35;text-align:left}
+.pzf{border:2px solid #D5DBE7;border-radius:10px;padding:8px 10px;margin:8px 0;font-size:16px}
+.pzf .row{margin-top:6px;gap:6px}
+.vacio{position:absolute;left:50%;top:55%;transform:translate(-50%,-50%);z-index:20;background:#fff;color:var(--ink);border:3px dashed var(--c);border-radius:14px;padding:14px 18px;text-align:center;width:max-content;max-width:min(560px,92%);box-shadow:0 6px 20px rgba(0,0,0,.18);pointer-events:none}
+.vacio>b{font-size:21px}
+.vacio p{margin:6px 0 0;font-size:17px;text-align:center}
+.vacio .row{pointer-events:auto;justify-content:center;margin-top:10px;gap:8px}
+html[data-tema="oscuro"] :is(.pzpop,.vacio){background:#16213F;color:#E6EBF7}
+html[data-tema="oscuro"] .pm:not(.add){background:#16213F;color:#E6EBF7;border-color:#E6EBF7}
+html[data-tema="oscuro"] :is(.pzh,.pzf){border-color:#3A4A72}
+@media (max-width:899px){
+ .pzpop{position:fixed;left:0;right:0;top:auto;bottom:var(--vz-abajo,0px);width:auto;max-height:64vh;border-radius:16px 16px 0 0;border-bottom:0}
+ .pzc{padding-bottom:72px}
+ .vacio{padding:12px}
+ .vacio .row .tb{flex:1 1 100%}
+}
 @media (max-width:899px){
  .tlb15{display:inline-flex}
  .tools.rec15{padding:4px 6px}
- .tools.rec15>*:not(.tlb15):not(.svst){display:none!important}
+ .tools.rec15>*:not(.tlb15):not(.svst):not(.pzb){display:none!important}
  .tools.rec15 .svst{display:inline-flex;align-items:center;margin-left:6px}
  .mtg15{width:100%;border:0;border-bottom:2px solid var(--ink);background:#F4F6FA;padding:5px 10px;align-items:center;gap:8px;font:inherit;font-size:15px;text-align:left;cursor:pointer;color:inherit}
  .mtg15 .mn{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--c);color:#fff;font-size:13px;font-weight:bold;flex:none}
@@ -3249,8 +3272,8 @@ function openOrg(n){const o=ORGS[n-1];if(!o)return home();SV={st:'',err:false};S
  const fc=COL[FAM[o.fam].c],x=OY[o.n];
  $('#app').innerHTML=`<div class="bld" style="--c:${fc}"><header class="bh"><a class="tb" href="${S.back||'#'}" aria-label="Volver">←<span class="hide-s"> Volver</span></a><span class="nb">${pad(o.n)}</span><div class="bt"><b>${o.name}</b><small>${FAM[o.fam].n.toUpperCase()} · ${o.cat}${x&&!GEN?` · se introduce en ${x.grado}.º`:''}</small></div><span style="flex:1"></span>${SCH?`<button class="tb sm ctxb" data-z="ctxdlg" title="Grupo con el que se trabaja">👥 ${ctxTxt()}</button>`:''}${GEN||CTX?'':`<label class="hide-s" style="font-weight:bold">Grado <select class="gsel" id="gsel" aria-label="Grado">${[1,2,3,4,5,6].map(g=>`<option value="${g}" ${g===GR?'selected':''}>${g}.º</option>`).join('')}</select></label><button class="tb sm hide-s ${DOC?'on':''}" data-docm="1" title="Notas para el docente">Docente</button>`}${GEN?temaBtns():''}<button class="tb sm" data-z="decir" title="Leer en voz alta el panel" aria-label="Leer en voz alta">🔊</button>${SCH?'<button class="tb sm hide-s" data-z="sorteo" title="Sorteo de número de lista" aria-label="Sorteo">🎲</button><button class="tb sm hide-s" data-z="proy" title="Modo proyector (letra grande, pantalla completa)" aria-label="Modo proyector">📽</button>':''}<button class="tb only-m" data-z="bhmas" aria-label="Más opciones" title="Más opciones">⋯</button><button class="tb" id="tgl" title="Muestra u oculta el panel para tener más tablero">Ocultar panel</button></header>
  <aside class="side" id="side"><button class="mtg15" data-z="mtg15" aria-expanded="false" aria-label="Ver los momentos"></button><nav class="moms" role="tablist" aria-label="Momentos">${MOMS.map((m,i)=>`<button role="tab" data-mo="${i}"><span class="mn">${i+1}</span><span>${m[0]}</span><small>${m[1]}</small></button>`).join('')}<button class="momtg" id="momtg" data-z="panel" aria-expanded="true" aria-label="Ocultar las explicaciones para ver más tablero" title="Ocultar las explicaciones">▾</button></nav><div class="etps" id="etps" hidden></div><div class="pane" id="pane"></div></aside>
- <main class="work"><div class="tools"><button class="tb tlb15" data-z="tlb15" aria-expanded="false">🛠 Herramientas ▸</button><button class="tb" id="undo" disabled>↶ Deshacer</button><button class="tb" id="lnk">→ Unir con flecha</button><button class="tb" id="zo" aria-label="Alejar">−</button><button class="tb" id="zf">Ajustar</button><button class="tb" id="zi" aria-label="Acercar">+</button><span class="svst" id="svst" aria-live="polite"></span><button class="tb" data-z="bdgrande">🔍 En grande</button><span class="sp"></span><details class="mas-opciones"><summary class="tb">Más ▾</summary><span class="mas-opciones-lista"><label class="fsel" title="Tipo de letra del organizador">Letra <select id="fontsel" aria-label="Tipo de letra">${FONTS.map((f,i)=>`<option value="${i}" ${(S.meta.font||0)===i?'selected':''} style="font-family:${f[1]}">${f[0]}</option>`).join('')}</select></label><button class="tb" id="read">Leer</button><button class="tb" id="img">Imagen</button><button class="tb red" id="clr">Vaciar</button></span></details></div>
- <div class="hint" id="hint"></div><div class="wrap" id="wrap"><svg id="bd" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg"></svg></div><div class="selbar" id="selbar" hidden></div></main></div>`;
+ <main class="work"><div class="tools"><button class="tb tlb15" data-z="tlb15" aria-expanded="false">🛠 Herramientas ▸</button><button class="tb" id="undo" disabled>↶ Deshacer</button><button class="tb pzb" data-z="piezas" aria-expanded="false" title="Todas las piezas de este organizador, para agregarlas o volver a armarlo">🧩 Piezas</button><button class="tb" id="lnk">→ Unir con flecha</button><button class="tb" id="zo" aria-label="Alejar">−</button><button class="tb" id="zf">Ajustar</button><button class="tb" id="zi" aria-label="Acercar">+</button><span class="svst" id="svst" aria-live="polite"></span><button class="tb" data-z="bdgrande">🔍 En grande</button><span class="sp"></span><details class="mas-opciones"><summary class="tb">Más ▾</summary><span class="mas-opciones-lista"><label class="fsel" title="Tipo de letra del organizador">Letra <select id="fontsel" aria-label="Tipo de letra">${FONTS.map((f,i)=>`<option value="${i}" ${(S.meta.font||0)===i?'selected':''} style="font-family:${f[1]}">${f[0]}</option>`).join('')}</select></label><button class="tb" id="read">Leer</button><button class="tb" id="img">Imagen</button><button class="tb red" id="clr">Vaciar</button></span></details></div>
+ <div class="hint" id="hint"></div><div class="wrap" id="wrap"><svg id="bd" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg"></svg></div><div class="selbar" id="selbar" hidden></div><div class="pzpop" id="pzpop" role="dialog" aria-label="Piezas del organizador" hidden></div><div class="vacio" id="vacio" hidden></div></main></div>`;
  setWF();bindBoard();setMom(S.mom,S.et);fitZoom();render()}
 function setMom(i,e){if(i===2&&S.org&&!nkLibre(S.org.n)){const pn=$('#pane');if(pn&&pn.innerHTML)return nkOfrecer('Construir en «'+S.org.name+'»');i=0}S.mom=i;if(e!=null)S.et=e;S.meta.mom=i;S.meta.et=S.et;S.meta.momv=S.meta.momv||[];if(!S.meta.momv.includes(i))S.meta.momv.push(i);if(i===2){S.meta.etv=S.meta.etv||[];if(!S.meta.etv.includes(S.et))S.meta.etv.push(S.et)}save();
  document.querySelectorAll('.moms button').forEach(b=>b.classList.toggle('on',+b.dataset.mo===i));
@@ -3291,14 +3314,22 @@ function paneElegir(o){const x=OY[o.n];const dd=DUDAS.filter(d=>d[0].includes(o.
  ${nd(x&&x.docente&&x.docente.elegir)}${nextBtns(['mo',2,'Construye'],null)}<p style="margin-top:10px"><a href="#organizadores">Ver los otros organizadores</a> · <a href="#retos">Más retos</a></p>`}
 function purpFb(o,p){if(!p)return'';const L=PURP[p];if(L.includes(o.n))return`<span style="color:var(--G)">✔ Buena elección: este organizador sirve para ${p}.</span>`;return`<span style="color:var(--R)">Mmm… para ${p} quizá te sirva más: ${L.slice(0,3).map(n=>`<a href="#org-${pad(n)}">${ORGS[n-1].name}</a>`).join(', ')}.</span>`}
 function paneFormas(o){return`<p>Tres maneras de armarlo con las piezas. <b>¡Elige la que más te ayude a pensar!</b></p>${o.forms.map((f,i)=>`<div class="form"><div class="fh">FORMA ${'ABC'[i]} · ${f.t.toUpperCase()}</div><div class="fth">${thumb(o,i)}</div><div class="fbd"><b>Ejemplo: «${f.ex}»</b><ol>${f.st.map(s=>`<li>${s}</li>`).join('')}</ol><div class="row"><button class="tb pri" data-form="${i}" data-blank="0">Usar con ejemplo</button><button class="tb" data-form="${i}" data-blank="1">Plantilla en blanco</button></div></div></div>`).join('')}`}
-function panePiezas(o){const K=Object.assign({},o.kinds,GK);return`<p><b>Toca + para agregar</b> o <b>arrastra</b> la pieza al tablero. Toca − para quitar una.</p><ul class="pal">${Object.entries(K).map(([kk,K1])=>`<li><svg class="pv" data-drag="${kk}" viewBox="${-K1.w/2-24} ${-K1.h/2-24} ${K1.w+48} ${K1.h+48}" preserveAspectRatio="xMidYMid meet">${miniKind(kk)}</svg><span class="pn" data-drag="${kk}">${K1.l}</span><span class="pc" id="cnt-${kk}">${S.P.filter(p=>p.k===kk).length}</span><button class="pm" data-minus="${kk}" aria-label="Quitar ${K1.l}">−</button><button class="pm add" data-plus="${kk}" aria-label="Agregar ${K1.l}">+</button></li>`).join('')}</ul>
+function palLista(o){const K=Object.assign({},o.kinds,GK);return`<ul class="pal">${Object.entries(K).map(([kk,K1])=>`<li><svg class="pv" data-drag="${kk}" viewBox="${-K1.w/2-24} ${-K1.h/2-24} ${K1.w+48} ${K1.h+48}" preserveAspectRatio="xMidYMid meet">${miniKind(kk)}</svg><span class="pn" data-drag="${kk}">${K1.l}</span><span class="pc" data-cnt="${kk}">${S.P.filter(p=>p.k===kk).length}</span><button class="pm" data-minus="${kk}" aria-label="Quitar ${K1.l}">−</button><button class="pm add" data-plus="${kk}" aria-label="Agregar ${K1.l}">+</button></li>`).join('')}</ul>`}
+function panePiezas(o){return`<p><b>Toca + para agregar</b> o <b>arrastra</b> la pieza al tablero. Toca − para quitar una. También están siempre en el botón <b>🧩 Piezas</b> de la barra del tablero.</p>${palLista(o)}
  <div class="box" style="--c:var(--K)"><b class="l">Cómo se usa el tablero</b><ul style="margin:4px 0;padding-left:20px"><li><b>Mover:</b> arrastra la pieza con el dedo o con clic sostenido.</li><li><b>Escribir:</b> toca una pieza para elegirla y tócala otra vez.</li><li><b>Tamaño:</b> arrastra el círculo naranja de la esquina.</li><li><b>Unir:</b> «→ Unir con flecha», toca la pieza de salida y luego la de llegada.</li><li><b>Mover la hoja:</b> arrastra en un espacio vacío.</li></ul></div>
  ${o.words.length?`<div class="box" style="--c:var(--B)"><b class="l" style="color:var(--B)">${o.n===15||o.n===22?'Salidas de las decisiones':'Palabras de enlace sugeridas'}</b><div class="row">${o.words.map(w=>`<span class="chip" style="--c:var(--B)">${esc(w)}</span>`).join('')}</div><p style="margin-top:6px">Toca una flecha del tablero para escribirle su palabra.</p></div>`:''}`}
 function miniKind(kk){const p=newPiece(S.org,kk,0,0,'');p.text='';const K=kd(p);let s=shapeSVG(p,K,true);return s.replace(/<text[\s\S]*?<\/text>/g,'')}
-function updCounts(){if(!document.querySelector('.pal'))return;const K=Object.assign({},S.org.kinds,GK);for(const kk in K){const e=document.getElementById('cnt-'+kk);if(e)e.textContent=S.P.filter(p=>p.k===kk).length}}
+function updCounts(){document.querySelectorAll('.pal [data-cnt]').forEach(e=>{e.textContent=S.P.filter(p=>p.k===e.dataset.cnt).length})}
+/* v22: «🧩 Piezas» siempre a la mano y aviso con botones cuando el tablero queda vacío */
+function piezasHTML(o){return`<div class="pzh"><b>🧩 Piezas · ${esc(o.name)}</b><button class="tb sm" data-z="pzx" aria-label="Cerrar piezas">✕ Cerrar</button></div><div class="pzc"><p class="pzt">Toca <b>+</b> para agregar la pieza al tablero o <b>arrástrala</b> a donde la quieras. <b>−</b> quita una. Para unirlas usa «→ Unir con flecha».</p>${palLista(o)}<h4>Volver a armar el organizador</h4><p class="pzt">Pone de nuevo todas sus piezas en su lugar. Reemplaza lo que hay en el tablero; si te equivocas, usa «↶ Deshacer».</p>${o.forms.map((f,i)=>`<div class="pzf"><b>Forma ${'ABC'[i]} · ${esc(f.t)}</b><div class="row"><button class="tb pri" data-form="${i}" data-blank="1">📄 En blanco</button><button class="tb" data-form="${i}" data-blank="0">Con ejemplo</button></div></div>`).join('')}</div>`}
+/* arma de nuevo una forma del organizador (en blanco o con ejemplo); si hay piezas, pregunta antes */
+function formaUsar(fi,bl){if(!S.org||!S.org.forms[fi])return;const doIt=()=>{mut(()=>{const b=buildForm(S.org,fi,bl);S.P=b.P;S.C=b.C;S.sel=S.selC=null;S.cell=null;S.form='ABC'[fi];S.meta.propio=bl?1:0});fitZoom();if(S.mom===2&&S.et===3)setMom(2,3);pzSet(false);toast(bl?'Plantilla en blanco lista: toca cada pieza dos veces para escribir.':'Ejemplo cargado. Cámbialo con tus propias ideas.',3500);if(esCel())panelOculto(true)};if(S.P.length)dialog('¿Reemplazar lo que hay en el tablero?','<p>Se pondrá la forma '+'ABC'[fi]+(bl?' en blanco':' con ejemplo')+' en lugar de lo que hay ahora. Si te equivocas, usa «↶ Deshacer».</p>',()=>{doIt()});else doIt();}
+function pzSet(on){const p=$('#pzpop'),b=$('.pzb');if(!p||!S.org)return;p.hidden=!on;if(on){p.innerHTML=piezasHTML(S.org);p.scrollTop=0}else p.innerHTML='';if(b){b.classList.toggle('on',on);b.setAttribute('aria-expanded',String(on))}vacioPinta()}
+function vacioPinta(){const v=$('#vacio'),pz=$('#pzpop');if(!v||!S.org)return;const on=!S.P.length&&!S.link&&(!pz||pz.hidden);v.hidden=!on;if(!on){v.innerHTML='';return}const fi=Math.max(0,'ABC'.indexOf(S.form||'A'));
+ v.innerHTML=`<b>El tablero está vacío</b><p>¿Cómo quieres armar tu organizador?</p><div class="row"><button class="tb pri" data-form="${fi}" data-blank="1">📄 Plantilla en blanco</button><button class="tb" data-form="${fi}" data-blank="0">Con el ejemplo</button><button class="tb" data-z="piezas">🧩 Pieza por pieza</button>${S.undo&&S.undo.length?'<button class="tb" data-z="undo2">↶ Deshacer</button>':''}</div>`}
 
 /* ---------- RENDER ---------- */
-function render(){RORG=S.org;const bd=$('#bd');if(!bd)return;bd.innerHTML=boardInner(S.P,S.C,false,false);selbar();updCounts();hint();if(GEN){nkClase();nkVelo()}}
+function render(){RORG=S.org;const bd=$('#bd');if(!bd)return;bd.innerHTML=boardInner(S.P,S.C,false,false);selbar();updCounts();hint();vacioPinta();if(GEN){nkClase();nkVelo()}}
 function quickConns(){const l=$('#lyC');if(l)l.innerHTML=connsSVG(S.P,S.C,false,false)}
 function hint(){const h=$('#hint');if(!h)return;if(S.link){h.innerHTML=`<span>${S.from?'Ahora toca la pieza de <b>llegada</b>.':'Toca la pieza de <b>salida</b> de la flecha.'}</span><button class="tb" id="lnkoff">Terminar</button>`;h.classList.add('show')}else h.classList.remove('show');$('#lnk').classList.toggle('on',S.link)}
 function fitZoom(){const w=$('#wrap');if(!w)return;const fw=(w.clientWidth-14)/W,fh=(w.clientHeight-14)/H,cel=esCel(),
@@ -3475,9 +3506,9 @@ document.addEventListener('click',e=>{const sl=e.target.closest('a[href^="#"]');
  if(t.id==='lnk'||t.id==='lnkoff'){S.link=t.id==='lnk'?!S.link:false;S.from=null;if(S.link){S.sel=S.selC=null}render();return}
  if(t.id==='zi')return zoomBy(1.2);if(t.id==='zo')return zoomBy(1/1.2);if(t.id==='zf'){if(esCel())S.todo=!S.todo;return fitZoom()}
  if(t.id==='read')return readOut();if(t.id==='img')return exportImg();
- if(t.id==='clr')return dialog('¿Vaciar el tablero?','<p>Se quitarán todas las piezas. Puedes recuperarlas con «Deshacer».</p>',()=>{mut(()=>{S.P=[];S.C=[];S.sel=S.selC=null})});
+ if(t.id==='clr')return dialog('¿Vaciar el tablero?','<p>Se quitarán todas las piezas. Después podrás volver a armarlo con la <b>plantilla en blanco</b>, con el <b>ejemplo</b> o pieza por pieza con <b>🧩 Piezas</b>. Si fue por error, usa «↶ Deshacer».</p>',()=>{mut(()=>{S.P=[];S.C=[];S.sel=S.selC=null})});
  if(t.id==='rev'){const R=review();$('#revout').innerHTML=R.map(([k2,m])=>`<li style="color:${k2===2?'var(--G)':k2===1?'var(--Y)':'var(--R)'};font-weight:bold">${k2===2?'✔':k2===1?'●':'!'} ${esc(m)}</li>`).join('');return}
- if(d.form!==undefined){const fi=+d.form,bl=d.blank==='1',doIt=()=>{mut(()=>{const b=buildForm(S.org,fi,bl);S.P=b.P;S.C=b.C;S.sel=S.selC=null;S.cell=null;S.form='ABC'[fi];S.meta.propio=bl?1:0});fitZoom();if(S.mom===2&&S.et===3)setMom(2,3);toast(bl?'Plantilla en blanco lista: toca cada pieza dos veces para escribir.':'Ejemplo cargado. Cámbialo con tus propias ideas.',3500);if(esCel())panelOculto(true)};if(S.P.length)dialog('¿Cambiar de forma?','<p>Esto reemplaza lo que hay en el tablero. Si te equivocas, usa «Deshacer».</p>',()=>{doIt()});else doIt();return}
+ if(d.form!==undefined)return formaUsar(+d.form,d.blank==='1');
  if(d.loadex!==undefined){mut(()=>{const b=buildForm(S.org,0,false);S.P=b.P;S.C=b.C;S.sel=S.selC=null;S.form='A';S.meta.propio=0});fitZoom();return}
  if(d.purp){touch();S.meta.purp=d.purp;document.querySelectorAll('[data-purp]').forEach(b=>b.classList.toggle('on',b===t));$('#pfb').innerHTML=purpFb(S.org,d.purp);save();return}
  if(d.rub){touch();const[ri,ni]=d.rub.split(':').map(Number);S.meta.rub=S.meta.rub||{};S.meta.rub[ri]=ni;document.querySelectorAll(`[data-rub^="${ri}:"]`).forEach(b=>b.classList.toggle('on',b===t));$('#rubd'+ri).textContent=RUB[ri][ni+1];save();return}
@@ -4829,6 +4860,7 @@ function vozAyudaApp(){const L=[
  ['Piezas',['agrega otra idea','quita la idea 2','duplica el tema','resalta la idea 3','pinta el tema de azul','la idea 2 en rojo','mueve el tema a la derecha','sube un poco la idea 1']],
  ['Flechas',['une el tema con la idea 2','pon una flecha del tema a la idea 3','quita la flecha entre el tema y la idea 3']],
  ['Tablas y formas',['agrega una fila','quita una columna','pon tres círculos','más espinas']],
+ ['Volver a armar',['abre piezas','vacía el tablero','plantilla en blanco','pon el ejemplo','cierra piezas']],
  ['Tablero',['acerca','aleja','ver todo','oculta el panel','muestra el panel','reconoce','etapa 4','imprime en media carta']],
  ['Letra',['letra más grande','letra normal','ponle letra escolar']],
  ['Responder',['la respuesta es la segunda','elijo la b','creo que es separa las cosas en grupos']],
@@ -4836,6 +4868,7 @@ function vozAyudaApp(){const L=[
  ['Listas',SCH?['elige 4.º A en grupo','elige escolar en tipo de letra']:['elige escolar en tipo de letra']]];
  if(GEN)L.push(['Tema de color',['modo oscuro','modo claro']]);return L}
 function vozAyudaBase(){return{
+ 'Bajar y subir la pantalla':['baja la pantalla','bájale tantito','más abajo','sube la pantalla','hasta abajo','hasta arriba'],
  'Moverte':['abre cuarto grado y luego clases','muéstrame las familias','llévame al inicio','regresa','regresa a la página anterior'],
  'Tocar cualquier botón por su nombre':SCH?['toca registrar horario','abre Familias','Evaluador']:['abre organizadores','mi avance','toca guardar'],
  'Escribir':['escribe en el tema los animales del mar','escribe Los peces en la idea 2','cambia el criterio por ¿qué comen?','escribe en la fila 2 columna 1 manzana'],
@@ -5016,6 +5049,12 @@ function nlLee(c){const t=nlTxt(c.R);if(/^(la )?pregunta$/.test(t)){const b=visi
 function natural(c,t){const s=c.s,v=c.v,R=c.R,tx=nlTxt(R),enTablero=S.org&&$('#bd');
  if(/^(otra vez|de nuevo|repite|repitelo|repite eso|lo mismo)$/.test(nrm(t))||(v==='repite'&&!R.length)){if(VZ.ultOrden){oirLimpia(VZ.ultOrden,true)}return true}
  if(/^(deshaz|deshacer)|^(regresa|devuelve|quita) (lo ultimo|eso|el ultimo cambio)$|^(me equivoque|ups|eso no|asi no|control z)$/.test(s)){if(enTablero)undo();toast('Deshecho');return true}
+ if(enTablero){const fi=Math.max(0,'ABC'.indexOf(S.form||'A'));
+  if(/^((vacia|vaciar|vacie|vacies|limpia|limpiar|limpie|borra|borrar|borre|quita|quitar|quite)( todo)?( el| mi)? (tablero|organizador)|(borra|quita|vacia|limpia) todo|empieza de cero|empezar de cero)$/.test(s)){const b=$('#clr');if(b)b.click();return true}
+  if(/^((pon|ponme|ponle|usa|usar|quiero|dame|carga|cargar|empieza con|empezar con|vuelve a poner)( la| una)? )?plantilla( en blanco| vacia)?$|^(arma|armar|arma de nuevo|vuelve a armar|rearma|rearmar|reconstruye|reconstruir)( el| mi)? (organizador|tablero)( en blanco)?$/.test(s)){formaUsar(fi,true);return true}
+  if(/^((pon|ponme|usa|carga|cargar|dame|muestra|muestrame|quiero|vuelve a poner)( el| un)? ejemplo|con (el )?ejemplo)$/.test(s)){formaUsar(fi,false);return true}
+  if(/^(abre|abrir|muestra|muestrame|ensename|dame|ver|quiero)( las| mis)? piezas$/.test(s)){pzSet(true);return true}
+  if(/^(cierra|cerrar|oculta|ocultar|quita)( las)? piezas$/.test(s)){pzSet(false);return true}}
  if(nlMenu(s))return true;
  if(!S.org&&/^quita (los |mis |todos los |todo |toda la )?(datos|trabajos|informacion|registros|todo)$/.test(s))return borrarDlg(),true;
  if(nlResponde(s))return true;
@@ -8065,6 +8104,7 @@ function accion(e){const t=e.target.closest('[data-z]');if(!t||t.disabled)return
  if(z==='instalar')return instalar();
  if(z==='instno'){lsSet('oya:inst-no',1);pintaInst();return toast('Listo. Puede instalarla cuando quiera con «📲 Instalar la app», al pie de la página.',3500)}
  if(z==='borrar')return borrarDlg();if(z==='vzayuda')return vzAyuda();
+ if(z==='piezas')return pzSet(!!($('#pzpop')&&$('#pzpop').hidden));if(z==='pzx')return pzSet(false);if(z==='undo2')return undo();
 if(z==='autobk')return abDlg();
 if(z==='panel')return panelOculto(!$('#side').classList.contains('closed'));
  if(z==='tlb15')return tlsSet($('.tools').classList.contains('rec15'));
