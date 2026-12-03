@@ -4940,7 +4940,6 @@ function oirUna(t,s0){const s=s0||nrm(t);
  if(S.org&&(m=s.match(/^(?:agrega|agregar|anade|añade|pon otra|pon otro|nueva|nuevo|otra|otro)(.*)$/))){const K=Object.assign({},S.org.kinds,GK);let best=null,bs=0;for(const kk in K){const sc=score(m[1],K[kk].l+' '+kk+' '+(K[kk].tag||''));if(sc>bs){bs=sc;best=kk}}if(best&&bs>=0.5)return addPiece(best);return toast('¿Qué pieza? Por ejemplo: «agrega una idea».')}
  if(S.org&&(m=s.match(/^(?:quita|quitar|borra|borrar|elimina|eliminar)(.*)$/))){const p=m[1].trim()?piezaPor(m[1]):S.P.find(x=>x.id===S.sel);if(p){mut(()=>delPiece(p));return toast('Quitado: '+kd(p).l)}return toast('No encontré esa pieza.')}
  if(/^(inicio|ir al inicio|pantalla de inicio|regresa al inicio|portada)$/.test(s)){location.hash='#';return}
- if(GEN&&/(tema|modo) (oscuro|noche)/.test(s)){setTema('oscuro');return}if(GEN&&/(tema|modo) (claro|dia)/.test(s)){setTema('claro');return}
  {const g=canon(sinVerbo(s)).join(' ').match(/^(?:(\d) grado|grado (\d))$/);if(g){const k=+(g[1]||g[2]);if(k>=1&&k<=6){location.hash='#grado-'+k;return}}}
  if(/^(docente|maestro|maestra|para el docente|abre docente|evaluador|evaluacion|abre el evaluador|abre la evaluacion|rubrica|rubricas)$/.test(s)){location.hash='#evaluador';return}
  if(S.org&&/^(imprimir|imprime)( en)? media (carta|hoja)$/.test(s))return printHalf();
@@ -5087,7 +5086,9 @@ function natural(c,t){const s=c.s,v=c.v,R=c.R,tx=nlTxt(R),enTablero=S.org&&$('#b
  if(/^(regresa|vuelve|volver|atras)$/.test(s)&&!visibles('.nav2 .tb:not(.pri)').length&&!SES){history.back();return true}
  return false}
 /* las órdenes en cadena («y luego») y bajar o subir la pantalla los hace el motor común */
-function oirLimpia(t,repetida){{const s0=nrm(t).replace(/^(por favor|oye|ahora) /,'').replace(/ por favor$/,'');if(eligeEnLista(s0))return true;}const c=nlLimpia(t);if(!c.R.length&&!c.v)return oirUna(t);if(!repetida&&!/^(otra vez|de nuevo|repite)/.test(nrm(t)))VZ.ultOrden=t;
+function oirLimpia(t,repetida){{const s0=nrm(t).replace(/^(por favor|oye|ahora) /,'').replace(/ por favor$/,'');if(eligeEnLista(s0))return true;
+ /* modo claro u oscuro en NoteKiebres, también con verbo («pon el modo oscuro»): se revisa antes de que «pon…» se convierta en «escribe…» */
+ if(GEN&&!/^(escribe|escribir|anota|apunta|dicta|redacta|teclea)\b/.test(s0)){const tm=s0.match(/\b(?:tema|modo|fondo) (oscuro|noche|negro|claro|dia|blanco)\b/);if(tm){const o=/oscuro|noche|negro/.test(tm[1]);setTema(o?'oscuro':'claro');toast(o?'Modo oscuro':'Modo claro');return true}}}const c=nlLimpia(t);if(!c.R.length&&!c.v)return oirUna(t);if(!repetida&&!/^(otra vez|de nuevo|repite)/.test(nrm(t)))VZ.ultOrden=t;
  VZ.txt=t;if(natural(c,t))return true;
  const verbo={pon:/^(otra|otro|una|un) /.test(nlTxt(c.R))?'agrega':'escribe',sube:'mueve',baja:'mueve'}[c.v]||c.v;
  /* una sola palabra («sí», «cerrar», «anterior») pasa tal cual; si hubo verbo y algo más, pasa ya normalizada */
@@ -7986,13 +7987,13 @@ function ui15(){const sd=$('#side'),tl=$('.tools');if(!sd||!S.org)return;const b
 const NAV15=/^(abre|abrir|abreme|ve a|ve al|vete a|vete al|ir a|ir al|vamos a|vamos al|llevame a|llevame al|lleva me a|muestra|muestrame|entra a|entra al|entrar a|quiero ver|quiero ir a|ensename|pasa a|pasa al|cambia a|toca|regresa a|regresa al|vuelve a|vuelve al)\b/;
 const MENU15=[[/^(explorar|explorar ideas|explorar y describir|explorar ideas y comprender)\b/,'#familia-explorar'],[/^(comparar|comparar y registrar|comparar y clasificar)\b/,'#familia-comparar'],[/^(ordenar|ordenar hechos|ordenar y secuenciar)\b/,'#familia-ordenar'],[/^(explicar|explicar y decidir|explicar y relacionar)\b/,'#familia-explicar'],[/^(estudiar|estudiar y comunicar|estudiar y resumir)\b/,'#familia-estudiar'],
  [/^(clases|clase|la clase|mi plan|estudio|plan de estudio)$/,'#clases'],[/^(familias|cuaderno|cuaderno de (las )?familias|cuaderno en vivo|mi cuaderno)$/,'#cuaderno'],[/^(metodo|el metodo|metodo de 5 pasos|metodo de cinco pasos)$/,'#metodo'],
- [/^(elegir|elige|cual uso|que organizador uso)$/,'#elegir'],[/^(juego|jugar|el juego|a jugar)$/,'#juego'],[/^(retos|reto)$/,'#retos'],[/^(evaluador|evaluacion|mi avance|avance|rubrica)$/,'#evaluador'],[/^(organizadores|todos los organizadores|los organizadores|lista de organizadores)$/,'#organizadores'],[/^(banco de lecturas|lecturas)$/,'#lecturas']];
+ [/^(elegir|elige|cual uso|que organizador uso)$/,'#elegir'],[/^(juego|jugar|el juego|a jugar)$/,'#juego'],[/^(retos|reto)$/,'#retos'],[/^(evaluador|evaluacion|mi avance|avance|rubrica)$/,'#evaluador'],[/^(organizadores|todos los organizadores|los organizadores|lista de organizadores)$/,'#organizadores'],[/^(banco de lecturas|lecturas|mis lecturas)$/,'#lecturas']];
 function nlMenu(s){
  if(/\b(menu|inicio|principal|portada|pantalla principal)\b/.test(s)&&(/^(sal|salir|salte|salgamos|regresa|regresar|regresame|vuelve|volver|ve|vete|ir|vamos|llevame|lleva me|abre|muestra|muestrame|quiero|pasa|cambia|cierra y)\b/.test(s)||/^(al |el |a )?(menu|inicio|portada)( principal| de inicio)?$/.test(s))){location.hash='#';toast('Menú de inicio');return true}
  const conVerbo=NAV15.test(s);if(S.org&&!conVerbo)return false;
  const r=s.replace(NAV15,'').trim().replace(/^(el|la|los|las|al|a la|a|mi|mis)\s+/,'').replace(/^(boton|seccion|pagina|apartado)( de| del)?\s+/,'').replace(/^(el|la|los|las)\s+/,'').trim();
  if(!r)return false;
- for(const[re,h]of MENU15)if(re.test(r)){if(h==='#lecturas'&&!SCH)continue;if(h==='#elegir'&&S.org&&/^eli/.test(r))return false;if(location.hash!==h)location.hash=h;else route();return true}
+ for(const[re,h]of MENU15)if(re.test(r)){if(h==='#elegir'&&S.org&&/^eli/.test(r))return false;if(location.hash!==h)location.hash=h;else route();return true}
  return false}
 
 /* ---------- v15: orden común; todos los grados ven el mismo organizador la misma semana ----------
