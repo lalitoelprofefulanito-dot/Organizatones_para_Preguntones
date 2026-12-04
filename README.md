@@ -57,4 +57,4 @@ El script escribe `index.html`, `por-colores.html` y, si el repositorio NoteKieb
 - `lenguaje.py`: prueba de lenguaje natural. Dice 33 secuencias de frases (escribir, color, mover, flechas, tablas, letra, respuestas, sesión, sorteo, deshacer, órdenes en cadena) y revisa lo que quedó guardado.
 - `css_limpia.py`: quita del motor los estilos que no tienen efecto (selectores de clases que ya no existen y declaraciones que otra regla igual anula después). Siempre se comprueba con `visual.py`.
 
-Autor: Eduardo Kantún Martínez, Promotor de Lecturas. Desarrollado con apoyo de IA (Claude), con dirección y revisión del autor. Incluye qrcode-generator (Kazuhiko Arase, licencia MIT).
+Autor: lalitoelprofefulanito. Desarrollado con apoyo de IA (Claude), con dirección y revisión del autor. Incluye qrcode-generator (Kazuhiko Arase, licencia MIT).

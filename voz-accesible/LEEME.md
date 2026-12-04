@@ -1,6 +1,6 @@
 # Voz Accesible 2.5.1
 
-Con este motor puedes manejar cualquier página web con la voz, en español y hablando de forma natural. Es el **motor común** de seis aplicaciones del Profr. Eduardo Kantún Martínez (con colaboración de IA): **Organizatones para Preguntones**, **NoteKiebres**, **Vozcalizador**, **EVAU**, **Tandas de acomodo** y **El cajero de las operaciones básicas**.
+Con este motor puedes manejar cualquier página web con la voz, en español y hablando de forma natural. Es el **motor común** de seis aplicaciones de lalitoelprofefulanito (con colaboración de IA): **Organizatones para Preguntones**, **NoteKiebres**, **Vozcalizador**, **EVAU**, **Tandas de acomodo** y **El cajero de las operaciones básicas**.
 
 Es un solo archivo, `voz-accesible.js`, sin dependencias externas. Usa el reconocimiento de voz del navegador (Chrome o Edge, con internet y permiso para el micrófono). **Privacidad:** el navegador manda el audio a su servicio de reconocimiento (en Chrome, a Google) para convertirlo en texto; avisa de esto a quien use tu aplicación y no pidas que dicte datos personales.
 
