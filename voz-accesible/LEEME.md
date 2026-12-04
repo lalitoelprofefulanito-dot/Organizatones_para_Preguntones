@@ -1,4 +1,4 @@
-# Voz Accesible 2.5.1
+# Voz Accesible 2.5.2
 
 Con este motor puedes manejar cualquier página web con la voz, en español y hablando de forma natural. Es el **motor común** de seis aplicaciones de lalitoelprofefulanito (con colaboración de IA): **Organizatones para Preguntones**, **NoteKiebres**, **Vozcalizador**, **EVAU**, **Tandas de acomodo** y **El cajero de las operaciones básicas**.
 
@@ -27,6 +27,8 @@ Los repositorios deben estar clonados uno junto a otro (misma carpeta). Dónde q
 | El cajero | `js/voz-accesible.js` | `js/voz-cajero.js` |
 
 **Cada aplicación muestra solo sus órdenes.** El motor entiende las órdenes generales en todas, pero la ventana «Órdenes de voz» de cada app lleva su nombre (`nombreApp`), sus grupos propios (`ayudaExtra` y los `ejemplos` de sus comandos) y sus propios ejemplos en los grupos generales (`ayudaBase`); un grupo que no aplica se oculta con `null`. La prueba `pruebas/apps.py` revisa que ninguna ayuda muestre ejemplos de otra app.
+
+**Novedad 2.5.2:** «scroll up» y «scroll arriba» ahora suben (antes bajaban, porque «scroll» contaba como abajo); también desplazan «avanza la pantalla», «siguiente pantalla» y «hasta el inicio». «Siguiente» a secas sigue tocando el botón «Siguiente».
 
 **Novedad 2.5.1:** aviso claro de que **el micrófono necesita internet** (el navegador envía la voz a su servicio de reconocimiento; en Chrome, Google): la primera vez que se enciende en cada aparato, al principio de la ayuda y cuando no hay conexión, en cuyo caso el micrófono no se enciende y lo explica.
 
