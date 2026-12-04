@@ -41,6 +41,12 @@ TEXTOS_NOTEKIEBRES = [
     ('y el grupo necesita investigarlas', 'y necesitas investigarlas'),
     ('todo lo que el grupo ya sabe', 'todo lo que ya sabes'),
     ('Comparte tu resumen con un compañero', 'Explica tu resumen en voz alta, como si se lo contaras a alguien'),
+    # NoteKiebres es pública: sin nombre de la escuela, CCT ni zona.
+    (' · Esc. Prim. "Molino de Rosas" (CCT: 09DPR1858N)', ''),
+    ('<span>📍 Biblioteca Viva · Escuela Primaria Molino de Rosas</span><span class="hide-s">Alcaldía Álvaro Obregón, CDMX</span>', '<span>📍 Biblioteca Viva</span>'),
+    ('alt="Escudo de la Escuela Primaria Molino de Rosas"', 'alt="Escudo de la escuela"'),
+    ('<em>Escuela Primaria Molino de Rosas</em>', ''),
+    ("'Escuela Primaria «Molino de Rosas» · Biblioteca Viva'", "'Biblioteca Viva'"),
 ]
 
 CABEZA_NOTEKIEBRES = (
