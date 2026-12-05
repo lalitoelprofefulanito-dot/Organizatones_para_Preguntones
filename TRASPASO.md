@@ -8,8 +8,7 @@
   · fuente/motor.html: el tablero ya no se reajusta (ni regresa arriba) cuando solo cambia el alto (franja «Te escucho», teclado) si la persona lo amplió o acercó (S.amp / S.zman). Antes, cualquier desplazamiento del tablero se perdía al hablar.
   · AGENTS.md y voz-accesible/LEEME.md: versión 2.5.2.
 - Pendiente:
-  · Sincronizar Voz Accesible 2.5.2 a EVAU, Tandas, Vozcalizador, El cajero y NoteKiebres con voz-accesible/sincronizar.py (esta sesión solo tenía permiso en este repositorio).
-  · NoteKiebres: recompilar su index.html con este motor y publicarlo en su repositorio.
+  · (Hecho el 05/12/2026) Voz Accesible 2.5.2 sincronizado a EVAU, Tandas, Vozcalizador y El cajero, y NoteKiebres recompilado; cada uno en su propia solicitud, pendiente de fusionar.
   · Ya fallaba antes: «toca registrar horario» (voz 90/92); modo proyector descuadrado y barra de selección encimada en celular; voz-accesible/pruebas/regresion.py se cae igual con el motor 2.5.1.
 - Qué NO tocar: las páginas generadas a mano; tests/ y fuente/herramientas/ (no se modificaron).
 - Pruebas: 93/93 frases de desplazamiento de la v17 (página, tablero ampliado y ventana, en celular) · voz 90/92 (igual que main) · lenguaje 76/76 · tablero 26/26 · 28/28 órdenes de la #7 · Voz Accesible: auditoría 13/13, novedades 2.4 23/23, 2.5 28/28, frases trampa de Organizatones y NoteKiebres 26/26 · visual 0 diferencias.
