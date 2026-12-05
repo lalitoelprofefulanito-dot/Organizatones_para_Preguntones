@@ -3358,7 +3358,7 @@ function vacioPinta(){const v=$('#vacio'),pz=$('#pzpop');if(!v||!S.org)return;co
 function render(){RORG=S.org;const bd=$('#bd');if(!bd)return;bd.innerHTML=boardInner(S.P,S.C,false,false);selbar();updCounts();hint();vacioPinta();if(GEN){nkClase();nkVelo()}}
 function quickConns(){const l=$('#lyC');if(l)l.innerHTML=connsSVG(S.P,S.C,false,false)}
 function hint(){const h=$('#hint');if(!h)return;if(S.link){h.innerHTML=`<span>${S.from?'Ahora toca la pieza de <b>llegada</b>.':'Toca la pieza de <b>salida</b> de la flecha.'}</span><button class="tb" id="lnkoff">Terminar</button>`;h.classList.add('show')}else h.classList.remove('show');$('#lnk').classList.toggle('on',S.link)}
-function fitZoom(){const w=$('#wrap');if(!w)return;S.zman=false;const cel=esCel(),cs=getComputedStyle(w),pt=parseFloat(cs.paddingTop)||0,pb=parseFloat(cs.paddingBottom)||0,
+function fitZoom(){const w=$('#wrap');if(!w)return;const cel=esCel(),cs=getComputedStyle(w),pt=parseFloat(cs.paddingTop)||0,pb=parseFloat(cs.paddingBottom)||0,
  cw=w.clientWidth,ch=w.clientHeight-pt-pb,fw=(cw-14)/W,fh=(ch-14)/H,
  /* la decisión usa la altura total (con o sin barra de desplazamiento) para que no oscile */
  alto=(w.offsetHeight-pt-pb-30)/H,llenar=cel&&S.amp&&!S.todo&&alto>fw*1.15;
@@ -3372,7 +3372,7 @@ function fitZoom(){const w=$('#wrap');if(!w)return;S.zman=false;const cel=esCel(
  const b=$('#zf');if(b)b.textContent=!cel?'Ajustar':llenar?'Completo':'Ampliar';
  if(llenar&&!lsGet('oya:pista-tablero')){lsSet('oya:pista-tablero','1');setTimeout(()=>toast('Desliza el tablero con el dedo para recorrerlo. «Completo» lo muestra entero.',2600,1),600)}}
 function applyZoom(){const bd=$('#bd');bd.style.width=(W*S.z)+'px';bd.style.height=(H*S.z)+'px'}
-function zoomBy(f){S.zman=true;const w=$('#wrap'),cx=(w.scrollLeft+w.clientWidth/2)/S.z,cy=(w.scrollTop+w.clientHeight/2)/S.z;S.z=Math.max(0.25,Math.min(2.5,S.z*f));applyZoom();w.scrollLeft=cx*S.z-w.clientWidth/2;w.scrollTop=cy*S.z-w.clientHeight/2}
+function zoomBy(f){const w=$('#wrap'),cx=(w.scrollLeft+w.clientWidth/2)/S.z,cy=(w.scrollTop+w.clientHeight/2)/S.z;S.z=Math.max(0.25,Math.min(2.5,S.z*f));applyZoom();w.scrollLeft=cx*S.z-w.clientWidth/2;w.scrollTop=cy*S.z-w.clientHeight/2}
 
 /* ---------- BARRA DE SELECCIÓN ---------- */
 function selbar(){const b=$('#selbar');if(!b)return;const p=S.P.find(q=>q.id===S.sel),c=S.C.find(q=>q.id===S.selC);if(!p&&!c){b.hidden=true;return}b.hidden=false;
@@ -3424,12 +3424,9 @@ function bindBoard(){const bd=$('#bd'),wrap=$('#wrap');
   if(g.m==='mv'){const p=g.p,K=kd(p),now=Date.now();if(S.sel===p.id||(lastTap.id===p.id&&now-lastTap.t<450)){if(K.shape==='table'){const cell=cellAt(p,g.pt);if(S.cell&&S.cell.id===p.id&&S.cell.r===cell.r&&S.cell.c===cell.c){openEdit(p,cell)}else{S.cell=Object.assign({id:p.id},cell);render()}}else openEdit(p,null)}else{S.sel=p.id;S.selC=null;S.cell=K.shape==='table'?Object.assign({id:p.id},cellAt(p,g.pt)):null;render()}lastTap={id:p.id,t:now}}};
  bd.addEventListener('pointerup',end);bd.addEventListener('pointercancel',()=>{if(G&&G.mv){render();save()}G=null});
  bd.addEventListener('wheel',e=>{if(e.ctrlKey){e.preventDefault();zoomBy(e.deltaY<0?1.1:0.9)}},{passive:false});
- TAMANO.disconnect();TAM0=null;TAMANO.observe(wrap)}
-/* el tablero se reajusta cuando cambia el espacio que tiene (ventana, panel, proyector, pantalla completa); si solo cambia
-   el alto (franja «Te escucho», teclado) y la persona lo amplió o acercó, se respeta lo que recorrió: no se regresa arriba */
-let TAM0=null;
-const TAMANO=new ResizeObserver(E=>{const r=E[0]&&E[0].contentRect;if(!r||!$('#bd')||matchMedia('print').matches)return;
- const t0=TAM0;TAM0={w:r.width,h:r.height};if(t0&&Math.abs(r.width-t0.w)<1&&(S.amp||S.zman))return;fitZoom()});
+ TAMANO.disconnect();TAMANO.observe(wrap)}
+/* el tablero se reajusta cuando cambia el espacio que tiene (ventana, panel, proyector, pantalla completa) */
+const TAMANO=new ResizeObserver(()=>{if($('#bd')&&!matchMedia('print').matches)fitZoom()});
 function autoScroll(e){const w=$('#wrap'),r=w.getBoundingClientRect(),m=40;if(e.clientX<r.left+m)w.scrollLeft-=12;else if(e.clientX>r.right-m)w.scrollLeft+=12;if(e.clientY<r.top+m)w.scrollTop-=12;else if(e.clientY>r.bottom-m)w.scrollTop+=12}
 function cellAt(p,pt){const g=tGeom(p),lx=pt.x-p.x,ly=pt.y-p.y+p.h/2;if(p.t.foot&&ly>p.h-g.ft)return{r:'foot',c:0};let r=ly<g.hd?0:1+Math.floor((ly-g.hd)/g.rh);r=Math.max(0,Math.min(p.t.rows,r));let c=0;for(let i=0;i<p.t.cols;i++)if(lx>=g.xs[i])c=i;return{r,c}}
 function linkTap(p){if(!S.from){S.from=p.id;render();return}if(S.from===p.id){S.from=null;render();return}const a=S.from;let c;mut(()=>{c={id:nid('c'),a,b:p.id,l:'',st:S.org.cs||'arrow'};if(c.st==='thick'&&kd(S.P.find(q=>q.id===a)).shape!=='circle')c.st='line';S.C.push(c);S.from=null});const A=S.P.find(q=>q.id===a);if(S.org.needLabel||S.org.n===19||kd(A).shape==='diamond'){S.selC=c.id;render();editConn(c)}}
@@ -3568,15 +3565,12 @@ new MutationObserver(()=>{clearTimeout(tablasFichas.t);tablasFichas.t=setTimeout
    El motor hace el micrófono, la franja «Te escucho», la puntuación del dictado, los botones repetidos («el dos»),
    bajar y subir la pantalla, leer en voz alta, «espera» y la ayuda. Aquí solo quedan las órdenes propias de la app. */
 /*!
- * Voz Accesible 2.5.2: control por voz en español, en lenguaje natural, para cualquier página web.
+ * Voz Accesible 2.5.1: control por voz en español, en lenguaje natural, para cualquier página web.
  * Motor común de Organizatones para Preguntones, NoteKiebres, Vozcalizador, EVAU, Tandas de acomodo y El cajero
  * (Profr. Eduardo Kantún Martínez, con colaboración de IA). Licencia: úsese y adáptese libremente citando la fuente.
  *
  * Un solo archivo, sin dependencias. Usa el reconocimiento de voz del navegador (Chrome o Edge; necesita internet
  * y permiso para el micrófono). Funciona con una etiqueta script (src="voz-accesible.js"), pegado dentro de la página o como módulo (CommonJS/AMD).
- *
- * Novedades v2.5.2 (04/12/2026): «scroll up» / «scroll arriba» suben (antes bajaban: «scroll» contaba como abajo);
- *   «avanza la pantalla», «siguiente pantalla» y «hasta el inicio» desplazan.
  *
  * Novedades v2.5.1 (30/11/2026): aviso claro de que el micrófono necesita internet (la primera vez en cada aparato, al principio
  *   de la ayuda y cuando no hay conexión: entonces no se enciende y lo explica).
@@ -4412,26 +4406,20 @@ new MutationObserver(()=>{clearTimeout(tablasFichas.t);tablasFichas.t=setTimeout
      «regresa a la página anterior». Solo actúa si la frase no nombra otra cosa («baja el volumen» no desplaza). */
   var MV_RELLENO = {}; ('la el lo los las de del a al hacia para mas un una poco poquito tantito ligeramente mucho bastante harto pantalla pagina hoja vista ' +
     've ir vete quiero ver muestrame ensename me que por favor hasta todo toda en esta este donde estaba sigue ahi y lista texto').split(' ').forEach(function (w) { MV_RELLENO[w] = 1; });
-  /* 2.5.2: «scroll», «desplaza» y «desliza» no dicen hacia dónde: sin otra palabra bajan, pero «scroll up» sube */
-  var MV_ABAJO = /^(baja|bajale|bajala|bajar|bajando|vaya|abajo|desciende|descender|avanza|avanzale|down)$/,
-    MV_NEUTRO = /^(desliza|deslizate|desplaza|desplazate|desplazar|scroll|scrol|escrol)$/,
+  var MV_ABAJO = /^(baja|bajale|bajala|bajar|bajando|vaya|abajo|desliza|deslizate|desplaza|desplazate|desplazar|scroll|scrol|escrol|desciende|descender|down)$/,
     MV_ARRIBA = /^(sube|subele|subela|subir|subiendo|arriba|asciende|up)$/,
     MV_ATRAS = /^(regresa|regresar|regresate|regresame|atras|vuelve|volver|vuelvete|anterior)$/,
-    MV_FIN = /^(final|fondo|principio|comienzo|inicio)$/;
+    MV_FIN = /^(final|fondo|principio|comienzo)$/;
   function mvLee(s) {
-    var W = s.split(' ').filter(Boolean), r = { ab: 0, ar: 0, at: 0, W: W }, neutro = 0, sig = 0;
+    var W = s.split(' ').filter(Boolean), r = { ab: 0, ar: 0, at: 0, W: W };
     if (!W.length || W.length > 9) return null;
     for (var i = 0; i < W.length; i++) {
       var w = W[i];
       if (MV_ABAJO.test(w)) r.ab++; else if (MV_ARRIBA.test(w)) r.ar++; else if (MV_ATRAS.test(w)) r.at++;
-      else if (MV_NEUTRO.test(w)) neutro++;
-      else if (w === 'siguiente') sig++; // solo con «pantalla» o «página»: «siguiente» a secas es un botón
       else if (!MV_RELLENO[w] && !MV_FIN.test(w)) return null;
     }
-    if (sig) { if (!/\b(pantalla|pagina|hoja)\b/.test(s)) return null; r.ab++; }
-    if (neutro && !r.ab && !r.ar) r.ab++;
     r.fin = /\b(hasta abajo|al final|hasta el final|al fondo|hasta el fondo|todo abajo)\b/.test(s) || (/\bfinal\b/.test(s) && !r.ar);
-    r.ini = /\b(hasta arriba|al principio|hasta el principio|al comienzo|todo arriba|hasta el inicio)\b/.test(s);
+    r.ini = /\b(hasta arriba|al principio|hasta el principio|al comienzo|todo arriba)\b/.test(s);
     return r;
   }
   function zonaMayor() {
@@ -4868,7 +4856,7 @@ new MutationObserver(()=>{clearTimeout(tablasFichas.t);tablasFichas.t=setTimeout
     return api;
   }
   var api = {
-    version: '2.5.2', configurar: configurar, gruposAyuda: function () { return gruposAyuda(); }, esperar: esperar, seguir: seguir,
+    version: '2.5.1', configurar: configurar, gruposAyuda: function () { return gruposAyuda(); }, esperar: esperar, seguir: seguir,
     /* dictado con puntuación hacia algo que no es un campo: {nombre, alCambiar(texto), alTerminar(texto)} */
     dictar: function (o) { o = o || {}; if (!VZ.on) encender(); dictarEn({ vaPropio: true, alCambiar: o.alCambiar, alTerminar: o.alTerminar }, o.nombre || 'el texto'); return api; },
     dictarCampo: function (el, nombre) { if (!el) return api; if (!VZ.on) encender(); dictarEn(el, nombre || nombreCampo(el).trim().slice(0, 40) || 'el campo'); return api; },

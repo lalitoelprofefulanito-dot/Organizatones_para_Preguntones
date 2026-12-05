@@ -27,7 +27,7 @@ R6. Letra grande y legible, sin colores pastel ni gris claro.
 - Cambios de más de 400 líneas del motor en un solo paso. Excepción: Eduardo puede aprobar un cambio grande (p. ej. una actualización del motor de voz) con la marca `[cambio-grande-aprobado]` en el título al integrarlo; la IA nunca escribe esa marca.
 
 ## Motor de voz
-- Usa el motor común **Voz Accesible 2.5.2** (`voz-accesible/voz-accesible.js`), el mismo de EVAU, Tandas, NoteKiebres y Vozcalizador. Se cambia aquí y se sincroniza con `voz-accesible/sincronizar.py`.
+- Usa el motor común **Voz Accesible 2.5.1** (`voz-accesible/voz-accesible.js`), el mismo de EVAU, Tandas, NoteKiebres y Vozcalizador. Se cambia aquí y se sincroniza con `voz-accesible/sincronizar.py`.
 
 ## Trabajo con varias IA
 Leer esta ficha y `TRASPASO.md` antes de empezar; actualizar `TRASPASO.md` al terminar.

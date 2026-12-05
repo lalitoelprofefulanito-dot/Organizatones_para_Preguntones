@@ -3351,7 +3351,7 @@ function vacioPinta(){const v=$('#vacio'),pz=$('#pzpop');if(!v||!S.org)return;co
 function render(){RORG=S.org;const bd=$('#bd');if(!bd)return;bd.innerHTML=boardInner(S.P,S.C,false,false);selbar();updCounts();hint();vacioPinta();if(GEN){nkClase();nkVelo()}}
 function quickConns(){const l=$('#lyC');if(l)l.innerHTML=connsSVG(S.P,S.C,false,false)}
 function hint(){const h=$('#hint');if(!h)return;if(S.link){h.innerHTML=`<span>${S.from?'Ahora toca la pieza de <b>llegada</b>.':'Toca la pieza de <b>salida</b> de la flecha.'}</span><button class="tb" id="lnkoff">Terminar</button>`;h.classList.add('show')}else h.classList.remove('show');$('#lnk').classList.toggle('on',S.link)}
-function fitZoom(){const w=$('#wrap');if(!w)return;S.zman=false;const cel=esCel(),cs=getComputedStyle(w),pt=parseFloat(cs.paddingTop)||0,pb=parseFloat(cs.paddingBottom)||0,
+function fitZoom(){const w=$('#wrap');if(!w)return;const cel=esCel(),cs=getComputedStyle(w),pt=parseFloat(cs.paddingTop)||0,pb=parseFloat(cs.paddingBottom)||0,
  cw=w.clientWidth,ch=w.clientHeight-pt-pb,fw=(cw-14)/W,fh=(ch-14)/H,
  /* la decisión usa la altura total (con o sin barra de desplazamiento) para que no oscile */
  alto=(w.offsetHeight-pt-pb-30)/H,llenar=cel&&S.amp&&!S.todo&&alto>fw*1.15;
@@ -3365,7 +3365,7 @@ function fitZoom(){const w=$('#wrap');if(!w)return;S.zman=false;const cel=esCel(
  const b=$('#zf');if(b)b.textContent=!cel?'Ajustar':llenar?'Completo':'Ampliar';
  if(llenar&&!lsGet('oya:pista-tablero')){lsSet('oya:pista-tablero','1');setTimeout(()=>toast('Desliza el tablero con el dedo para recorrerlo. «Completo» lo muestra entero.',2600,1),600)}}
 function applyZoom(){const bd=$('#bd');bd.style.width=(W*S.z)+'px';bd.style.height=(H*S.z)+'px'}
-function zoomBy(f){S.zman=true;const w=$('#wrap'),cx=(w.scrollLeft+w.clientWidth/2)/S.z,cy=(w.scrollTop+w.clientHeight/2)/S.z;S.z=Math.max(0.25,Math.min(2.5,S.z*f));applyZoom();w.scrollLeft=cx*S.z-w.clientWidth/2;w.scrollTop=cy*S.z-w.clientHeight/2}
+function zoomBy(f){const w=$('#wrap'),cx=(w.scrollLeft+w.clientWidth/2)/S.z,cy=(w.scrollTop+w.clientHeight/2)/S.z;S.z=Math.max(0.25,Math.min(2.5,S.z*f));applyZoom();w.scrollLeft=cx*S.z-w.clientWidth/2;w.scrollTop=cy*S.z-w.clientHeight/2}
 
 /* ---------- BARRA DE SELECCIÓN ---------- */
 function selbar(){const b=$('#selbar');if(!b)return;const p=S.P.find(q=>q.id===S.sel),c=S.C.find(q=>q.id===S.selC);if(!p&&!c){b.hidden=true;return}b.hidden=false;
@@ -3417,12 +3417,9 @@ function bindBoard(){const bd=$('#bd'),wrap=$('#wrap');
   if(g.m==='mv'){const p=g.p,K=kd(p),now=Date.now();if(S.sel===p.id||(lastTap.id===p.id&&now-lastTap.t<450)){if(K.shape==='table'){const cell=cellAt(p,g.pt);if(S.cell&&S.cell.id===p.id&&S.cell.r===cell.r&&S.cell.c===cell.c){openEdit(p,cell)}else{S.cell=Object.assign({id:p.id},cell);render()}}else openEdit(p,null)}else{S.sel=p.id;S.selC=null;S.cell=K.shape==='table'?Object.assign({id:p.id},cellAt(p,g.pt)):null;render()}lastTap={id:p.id,t:now}}};
  bd.addEventListener('pointerup',end);bd.addEventListener('pointercancel',()=>{if(G&&G.mv){render();save()}G=null});
  bd.addEventListener('wheel',e=>{if(e.ctrlKey){e.preventDefault();zoomBy(e.deltaY<0?1.1:0.9)}},{passive:false});
- TAMANO.disconnect();TAM0=null;TAMANO.observe(wrap)}
-/* el tablero se reajusta cuando cambia el espacio que tiene (ventana, panel, proyector, pantalla completa); si solo cambia
-   el alto (franja «Te escucho», teclado) y la persona lo amplió o acercó, se respeta lo que recorrió: no se regresa arriba */
-let TAM0=null;
-const TAMANO=new ResizeObserver(E=>{const r=E[0]&&E[0].contentRect;if(!r||!$('#bd')||matchMedia('print').matches)return;
- const t0=TAM0;TAM0={w:r.width,h:r.height};if(t0&&Math.abs(r.width-t0.w)<1&&(S.amp||S.zman))return;fitZoom()});
+ TAMANO.disconnect();TAMANO.observe(wrap)}
+/* el tablero se reajusta cuando cambia el espacio que tiene (ventana, panel, proyector, pantalla completa) */
+const TAMANO=new ResizeObserver(()=>{if($('#bd')&&!matchMedia('print').matches)fitZoom()});
 function autoScroll(e){const w=$('#wrap'),r=w.getBoundingClientRect(),m=40;if(e.clientX<r.left+m)w.scrollLeft-=12;else if(e.clientX>r.right-m)w.scrollLeft+=12;if(e.clientY<r.top+m)w.scrollTop-=12;else if(e.clientY>r.bottom-m)w.scrollTop+=12}
 function cellAt(p,pt){const g=tGeom(p),lx=pt.x-p.x,ly=pt.y-p.y+p.h/2;if(p.t.foot&&ly>p.h-g.ft)return{r:'foot',c:0};let r=ly<g.hd?0:1+Math.floor((ly-g.hd)/g.rh);r=Math.max(0,Math.min(p.t.rows,r));let c=0;for(let i=0;i<p.t.cols;i++)if(lx>=g.xs[i])c=i;return{r,c}}
 function linkTap(p){if(!S.from){S.from=p.id;render();return}if(S.from===p.id){S.from=null;render();return}const a=S.from;let c;mut(()=>{c={id:nid('c'),a,b:p.id,l:'',st:S.org.cs||'arrow'};if(c.st==='thick'&&kd(S.P.find(q=>q.id===a)).shape!=='circle')c.st='line';S.C.push(c);S.from=null});const A=S.P.find(q=>q.id===a);if(S.org.needLabel||S.org.n===19||kd(A).shape==='diamond'){S.selC=c.id;render();editConn(c)}}
